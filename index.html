@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>네일은 맛있는 빵 먹으러 가자 | Atelier Pâte &amp; Pause</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Pretendard:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F3EFE7;
+      --bg-linen: #ECE6DA;
+      --bg-butter: #F4E6A6;
+      --ink-primary: #1E1C19;
+      --ink-secondary: #5C5750;
+      --ink-muted: #8E887E;
+      --line-subtle: rgba(30, 28, 25, 0.12);
+      --accent-moss: #48634B;
+      --accent-ochre: #9A783E;
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      margin: 0;
+    }
+
+    body.welcome-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .font-serif-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-serif-kr {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* ==========================================================================
+       WELCOME SCREEN / SENSORY PARCHMENT CURTAIN
+       ========================================================================== */
+    #welcomeCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 42%, #FAF6EE 0%, #F3EFE7 58%, #E7DFD0 100%);
+      transition: transform 1.25s var(--ease-curtain), opacity 1.05s var(--ease-editorial), visibility 1.25s;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    #welcomeCurtain.is-parted {
+      transform: translateY(-102%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-grain-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: radial-gradient(rgba(30, 28, 25, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Breathing halo ring around the Press & Hold ritual button */
+    @keyframes ritualBreathe {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.85;
+      }
+    }
+
+    .ritual-breath-ring {
+      animation: ritualBreathe 4.2s ease-in-out infinite;
+    }
+
+    .ritual-orb-btn {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, #FFFDF8 0%, #F8EBC1 62%, #EAD28C 100%);
+      box-shadow:
+        0 20px 44px -16px rgba(154, 120, 62, 0.35),
+        inset 0 2px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -6px 14px rgba(154, 120, 62, 0.18);
+      border: 1px solid rgba(30, 28, 25, 0.14);
+      transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (min-width: 640px) {
+      .ritual-orb-btn {
+        width: 142px;
+        height: 142px;
+      }
+    }
+
+    .ritual-orb-btn:hover {
+      transform: scale(1.03);
+      box-shadow:
+        0 26px 54px -16px rgba(154, 120, 62, 0.44),
+        inset 0 2px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 14px rgba(154, 120, 62, 0.22);
+    }
+
+    .ritual-orb-btn.is-holding {
+      transform: scale(0.92);
+      box-shadow:
+        0 10px 26px -10px rgba(154, 120, 62, 0.42),
+        inset 0 4px 16px rgba(154, 120, 62, 0.28);
+    }
+
+    /* Staggered welcome typography entrance */
+    @keyframes welcomeLineIn {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-stagger-1 { animation: welcomeLineIn 1s var(--ease-editorial) 0.12s both; }
+    .welcome-stagger-2 { animation: welcomeLineIn 1.05s var(--ease-editorial) 0.26s both; }
+    .welcome-stagger-3 { animation: welcomeLineIn 1.05s var(--ease-editorial) 0.40s both; }
+    .welcome-stagger-4 { animation: welcomeLineIn 1.05s var(--ease-editorial) 0.54s both; }
+    .welcome-stagger-5 { animation: welcomeLineIn 1.05s var(--ease-editorial) 0.68s both; }
+
+    /* Safe CSS Keyframe Reveal (never permanently stuck at opacity: 0) */
+    @keyframes gentleFadeUp {
+      0% {
+        opacity: 0.01;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .safe-reveal {
+      animation: gentleFadeUp 0.85s var(--ease-editorial) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    /* Hide scrollbar for mobile quick nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Windswept Summer Tree Frame */
+    .tree-gallery-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1A4E91;
+      box-shadow: 0 34px 74px -24px rgba(30, 28, 25, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .tree-gallery-frame canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Editorial Philosophy Index Row */
+    .ethos-row {
+      position: relative;
+      border-bottom: 1px solid var(--line-subtle);
+      transition: padding-left 0.45s var(--ease-editorial), color 0.35s ease;
+    }
+
+    .ethos-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 0;
+      height: 1px;
+      background-color: var(--ink-primary);
+      transition: width 0.45s var(--ease-editorial);
+    }
+
+    .ethos-row.active {
+      padding-left: 20px;
+      color: var(--ink-primary);
+    }
+
+    .ethos-row.active::before {
+      width: 12px;
+    }
+
+    /* Hover-Reactive Cursor Halo (Desktop only) */
+    .cursor-halo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 28, 25, 0.28);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.38s var(--ease-editorial), height 0.38s var(--ease-editorial), background-color 0.38s var(--ease-editorial), border-color 0.38s ease;
+    }
+
+    .cursor-halo.is-hovering {
+      width: 54px;
+      height: 54px;
+      background-color: rgba(244, 230, 166, 0.34);
+      border-color: rgba(30, 28, 25, 0.55);
+    }
+
+    .cursor-halo.has-label {
+      width: auto;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background-color: rgba(243, 239, 231, 0.94);
+      border-color: rgba(30, 28, 25, 0.32);
+      box-shadow: 0 10px 24px -12px rgba(30, 28, 25, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .cursor-cue-label {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      opacity: 0;
+      line-height: 28px;
+      transition: opacity 0.25s ease;
+    }
+
+    .cursor-halo.has-label .cursor-cue-label {
+      opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-halo {
+        display: none !important;
+      }
+    }
+
+    /* Harmonic Relief Bubbles */
+    .relief-bubble {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95), rgba(244, 230, 166, 0.62) 58%, rgba(126, 140, 127, 0.22) 100%);
+      border: 1px solid rgba(30, 28, 25, 0.15);
+      box-shadow: inset 0 -4px 10px rgba(154, 120, 62, 0.14), 0 8px 20px -12px rgba(30, 28, 25, 0.16);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease, background-color 0.35s ease;
+    }
+
+    .relief-bubble:active,
+    .relief-bubble:hover {
+      transform: scale(1.06);
+      border-color: rgba(30, 28, 25, 0.34);
+    }
+
+    .relief-bubble.is-popped {
+      transform: scale(0.54);
+      opacity: 0.22;
+      background: rgba(30, 28, 25, 0.04);
+      border-style: dashed;
+      box-shadow: none;
+    }
+
+    /* Minimal Hairline Link Hover */
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editorial-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Film Player & Slow-Rising Squishy Stage Containers */
+    .film-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 200px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #171512;
+      border: 1px solid rgba(30, 28, 25, 0.15);
+      box-shadow: 0 32px 68px -24px rgba(30, 28, 25, 0.28);
+    }
+
+    .regular-squishy-stage {
+      position: relative;
+      width: 100%;
+      height: 420px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 48%, #FBF9F5 0%, #F2ECE1 62%, #E5DDD0 100%);
+      border: 1px solid rgba(30, 28, 25, 0.12);
+      box-shadow: 0 24px 54px -26px rgba(30, 28, 25, 0.2);
+      touch-action: none;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .regular-squishy-stage {
+        height: 560px;
+      }
+    }
+
+    .regular-squishy-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    .regular-squishy-stage canvas:active {
+      cursor: grabbing;
+    }
+
+    .squishy-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(30, 28, 25, 0.16);
+      transition: transform 0.25s var(--ease-editorial), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .squishy-swatch.is-active {
+      border-color: #1E1C19;
+      box-shadow: 0 0 0 2px #F3EFE7, 0 0 0 3.5px rgba(30, 28, 25, 0.45);
+      transform: scale(1.08);
+    }
+
+    @keyframes counterPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .counter-pulse {
+      animation: counterPulse 0.4s var(--ease-editorial);
+    }
+  </style>
+</head>
+<body class="welcome-locked selection:bg-[#F4E6A6] selection:text-[#1E1C19]">
+
+  <!-- ==========================================================================
+       SENSORY WELCOME SCREEN OVERLAY (CURTAIN REVEAL)
+       ========================================================================== -->
+  <section id="welcomeCurtain" aria-label="Atelier Pâte & Pause 웰컴 인트로 화면">
+    <!-- Interactive Meadow & Golden Flour Particle Canvas -->
+    <canvas id="welcomeAmbientCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="paper-grain-overlay"></div>
+
+    <!-- Top Archival Metadata Bar -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-10 pt-6 sm:pt-9 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#5C5750] welcome-stagger-1">
+      <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#9A783E]"></span>
+        <span>ATELIER PÂTE &amp; PAUSE · SEOUL</span>
+      </span>
+      <span class="hidden sm:inline font-serif-en italic normal-case tracking-[0.08em] text-sm text-[#48634B]">
+        Sensory Bakery, Nail &amp; Spatial Atelier
+      </span>
+      <span id="welcomeTimeClock" class="font-mono text-[10px] sm:text-[11px] text-[#8E887E]">PAUSE · 00:00</span>
+    </div>
+
+    <!-- Center Editorial Manifesto & Press-and-Hold Ritual -->
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center flex flex-col items-center my-auto py-4">
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full border border-[#1E1C19]/12 bg-[#FAF6EE]/70 backdrop-blur-sm mb-5 sm:mb-7 welcome-stagger-1">
+        <span class="text-[10px] tracking-[0.24em] uppercase text-[#9A783E]">Welcome Ritual</span>
+        <span class="text-[#1E1C19]/20">·</span>
+        <span class="font-serif-kr text-[11px] text-[#5C5750]">@빵빵-q3b</span>
+      </div>
+
+      <h1 class="font-serif-en text-4xl sm:text-6xl md:text-[72px] font-normal leading-[1.04] tracking-[-0.015em] text-[#1E1C19] mb-3 sm:mb-4 welcome-stagger-2">
+        A Quiet Pause,<br />
+        <em class="italic font-normal text-[#48634B]">Before the First Bite.</em>
+      </h1>
+
+      <p class="font-serif-kr text-lg sm:text-2xl font-normal tracking-tight text-[#1E1C19] mb-3 welcome-stagger-3">
+        네일은 맛있는 빵 먹으러 가자
+      </p>
+
+      <p class="font-serif-kr text-xs sm:text-[15px] font-light leading-[1.9] text-[#5C5750] max-w-lg mb-8 sm:mb-10 welcome-stagger-3">
+        바쁜 하루의 속도를 잠시 내려놓고,<br class="sm:hidden" />
+        손끝의 설렘과 갓 구운 빵의 온기를 마주하는 시간.
+      </p>
+
+      <!-- Interactive Press & Hold Golden-Dough Ritual -->
+      <div class="relative flex flex-col items-center welcome-stagger-4">
+        <div class="relative flex items-center justify-center">
+          <!-- Ambient breathing halo -->
+          <div id="ritualHaloGlow" class="ritual-breath-ring absolute -inset-5 rounded-full border border-[#9A783E]/30 bg-[#F4E6A6]/25 pointer-events-none transition-transform duration-300"></div>
+
+          <!-- SVG Circular Progress Ring -->
+          <svg class="absolute -inset-2.5 w-[calc(100%+20px)] h-[calc(100%+20px)] -rotate-90 pointer-events-none" viewBox="0 0 160 160" aria-hidden="true">
+            <circle
+              cx="80"
+              cy="80"
+              r="74"
+              fill="none"
+              stroke="rgba(30, 28, 25, 0.1)"
+              stroke-width="1.5"
+            />
+            <circle
+              id="ritualProgressCircle"
+              cx="80"
+              cy="80"
+              r="74"
+              fill="none"
+              stroke="#48634B"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-dasharray="464.96"
+              stroke-dashoffset="464.96"
+            />
+          </svg>
+
+          <!-- Tactile Press & Hold Button -->
+          <button
+            id="ritualHoldBtn"
+            type="button"
+            class="ritual-orb-btn hover-cue flex flex-col items-center justify-center px-3 text-center cursor-pointer focus:outline-none"
+            data-cue="Press &amp; Hold"
+            aria-label="잠시 숨 고르기, 꾹 눌러 입장하기"
+          >
+            <span id="ritualPercentText" class="font-serif-en italic text-xs tracking-[0.14em] text-[#9A783E] mb-1">
+              Hold · 1.2s
+            </span>
+            <span id="ritualMainText" class="font-serif-kr text-[13px] sm:text-sm font-medium text-[#1E1C19] leading-snug">
+              잠시 숨 고르기
+            </span>
+            <span id="ritualSubText" class="text-[10px] text-[#5C5750] mt-0.5">
+              꾹 눌러 입장하기
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Alternative Direct Entry Options -->
+      <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-5 welcome-stagger-5">
+        <button
+          id="enterWithSoundBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1C19] text-[#F3EFE7] text-[11px] tracking-[0.1em] hover:bg-[#35312C] transition-colors shadow-sm cursor-pointer"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F4E6A6]"></span>
+          <span>사운드와 함께 입장하기</span>
+        </button>
+
+        <button
+          id="enterInstantBtn"
+          type="button"
+          class="editorial-link text-xs tracking-[0.08em] text-[#5C5750] hover:text-[#1E1C19] py-1.5 px-2 cursor-pointer"
+        >
+          <span>바로 둘러보기</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Sensory Whisper Footer -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-10 pb-6 sm:pb-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#8E887E] welcome-stagger-5">
+      <span class="font-serif-kr font-light">“지친 마음에 조용한 치유와 영감을 건네며, 일상의 결을 정돈합니다.”</span>
+      <span class="tracking-[0.18em] uppercase text-[10px]">Press &amp; Hold or Tap to Enter</span>
+    </div>
+  </section>
+
+  <!-- Top Hairline Scroll Progress -->
+  <div class="fixed top-0 left-0 w-full h-[2px] bg-[#1E1C19]/5 z-50 pointer-events-none">
+    <div id="scrollProgress" class="h-full w-0 bg-[#1E1C19]"></div>
+  </div>
+
+  <!-- Desktop Cursor Halo -->
+  <div id="cursorHalo" class="cursor-halo" aria-hidden="true">
+    <span id="cursorCueLabel" class="cursor-cue-label"></span>
+  </div>
+
+  <!-- Fixed Architectural Header & Mobile Quick Nav -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-[#F3EFE7]/90 backdrop-blur-md border-b border-[#1E1C19]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex flex-col sound-trigger min-w-0">
+        <span class="font-serif-en italic text-[11px] sm:text-xs tracking-[0.18em] text-[#5C5750]">Atelier Pâte &amp; Pause</span>
+        <span class="font-serif-kr text-[13px] sm:text-[15px] font-normal tracking-tight text-[#1E1C19] truncate">네일은 맛있는 빵 먹으러 가자</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-7 shrink-0">
+        <a href="#ethos" class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#5C5750] hover:text-[#1E1C19] transition sound-trigger">Philosophy</a>
+        <a href="#film" class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#5C5750] hover:text-[#1E1C19] transition sound-trigger">Brand Film</a>
+        <a href="#craft" class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#5C5750] hover:text-[#1E1C19] transition sound-trigger">Craft</a>
+        <a href="#sanctuary" class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#5C5750] hover:text-[#1E1C19] transition sound-trigger">Sanctuary</a>
+        <a href="#contact" class="hidden md:inline-block text-[11px] tracking-[0.2em] uppercase text-[#5C5750] hover:text-[#1E1C19] transition sound-trigger">Contact</a>
+
+        <!-- Replay Welcome Screen Button -->
+        <button id="replayWelcomeBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/70 text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#5C5750] hover:text-[#1E1C19] hover:border-[#1E1C19]/35 transition-colors sound-trigger" title="웰컴 스크린 다시 보기">
+          <span>Intro</span>
+        </button>
+
+        <button id="audioToggleBtn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#1E1C19]/20 text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#1E1C19] hover:bg-[#1E1C19] hover:text-[#F3EFE7] transition-colors" aria-pressed="true">
+          <span id="audioIndicator" class="w-1.5 h-1.5 rounded-full bg-[#48634B]"></span>
+          <span id="audioLabel">Sound On</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Mobile Horizontal Quick-Jump Chip Bar -->
+    <div class="md:hidden border-t border-[#1E1C19]/10 bg-[#F3EFE7]/95 px-4 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 w-max">
+        <a href="#ethos" class="px-3 py-1 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/60 text-[11px] text-[#1E1C19] sound-trigger">Philosophy</a>
+        <a href="#film" class="px-3 py-1 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/60 text-[11px] text-[#1E1C19] sound-trigger">Film</a>
+        <a href="#craft" class="px-3 py-1 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/60 text-[11px] text-[#1E1C19] sound-trigger">Craft</a>
+        <a href="#sanctuary" class="px-3 py-1 rounded-full border border-[#1E1C19]/20 bg-[#F4E6A6]/70 text-[11px] font-medium text-[#1E1C19] sound-trigger">말랑이</a>
+        <a href="#asmr-section" class="px-3 py-1 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/60 text-[11px] text-[#1E1C19] sound-trigger">ASMR</a>
+        <a href="#contact" class="px-3 py-1 rounded-full border border-[#1E1C19]/15 bg-[#ECE6DA]/60 text-[11px] text-[#1E1C19] sound-trigger">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-[108px] md:pt-20">
+    <!-- 1. Editorial Hero & Windswept Summer Tree -->
+    <section class="relative">
+      <div class="bg-gradient-to-b from-[#F3EFE7] to-[#E8E1D3] pt-12 sm:pt-20 pb-36 sm:pb-60 px-5 sm:px-10 text-center">
+        <div class="max-w-4xl mx-auto">
+          <span class="block mb-4 text-[11px] tracking-[0.28em] uppercase text-[#5C5750] safe-reveal">
+            Sensory Bakery, Nail &amp; Spatial Atelier
+          </span>
+
+          <h2 class="font-serif-en text-4xl sm:text-6xl lg:text-[78px] font-normal leading-[1.06] tracking-[-0.015em] text-[#1E1C19] mb-6 safe-reveal delay-1">
+            A Quiet Pause,<br />
+            <em class="italic font-normal text-[#48634B]">Carried on Summer Breeze.</em>
+          </h2>
+
+          <div class="max-w-xl mx-auto safe-reveal delay-2">
+            <p class="font-serif-kr text-sm sm:text-[16px] font-light leading-[1.9] text-[#5C5750]">
+              발전이 빠르고 바쁘게 흘러가는 하루 속에서 잠시 발을 디뎌 여유를 음미하는 시간.<br class="hidden sm:inline" />
+              지친 마음에 조용한 치유와 영감을 건네며, 일상의 결을 정돈합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Overlapping Gallery Frame: Windswept Summer Tree -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-10 -mt-28 sm:-mt-48">
+        <div class="tree-gallery-frame hover-cue" id="treeParallaxFrame" data-cue="Breeze &amp; Calm">
+          <canvas id="windsweptTreeCanvas" aria-label="깊은 코발트블루 여름 하늘과 초원 위, 산들바람에 잎결이 나부끼는 거목 풍경"></canvas>
+          <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-6 px-3.5 py-2 rounded-full bg-[#F3EFE7]/85 backdrop-blur-md border border-[#1E1C19]/10 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-[#1E1C19]">
+            <span id="treeAudioHint" class="truncate">Summer Meadow — Touch or Hover for Breeze</span>
+            <span class="text-[#48634B] font-medium shrink-0 ml-2">@빵빵-q3b</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Warm Butter-Yellow Canvas -->
+      <div class="bg-[#F4E6A6] -mt-24 sm:-mt-36 pt-32 sm:pt-48 pb-14 sm:pb-22 px-5 sm:px-10 border-b border-[#1E1C19]/10">
+        <div class="max-w-3xl mx-auto text-center">
+          <p class="font-serif-kr text-base sm:text-[22px] font-light leading-[1.8] text-[#1E1C19] mb-7">
+            “환상적인 공간과 서비스, 감각적인 오브제로 삶의 질을 높이고<br class="hidden sm:inline" />
+            즐거움과 치유를 전하며 영감을 주는 브랜드로 성장합니다.”
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-5 text-xs tracking-[0.14em] uppercase">
+            <a href="#film" class="editorial-link font-medium text-[#1E1C19] sound-trigger">
+              <span>Watch Brand Film</span>
+              <span>↓</span>
+            </a>
+            <span class="text-[#1E1C19]/25">|</span>
+            <a href="https://www.youtube.com/@빵빵-q3b" target="_blank" rel="noopener noreferrer" class="editorial-link text-[#5C5750] hover:text-[#1E1C19] sound-trigger">
+              <span>YouTube @빵빵-q3b</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Brand Philosophy & Value Manifesto (#ethos) -->
+    <section id="ethos" class="max-w-6xl mx-auto px-5 sm:px-10 py-20 sm:py-28 scroll-mt-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5">
+          <span class="text-[11px] tracking-[0.26em] uppercase text-[#9A783E] block mb-4">
+            Philosophy &amp; Value
+          </span>
+          <h2 class="font-serif-kr text-2xl sm:text-[32px] font-normal leading-[1.45] tracking-tight text-[#1E1C19] mb-5">
+            바쁜 하루의 속도에서<br />
+            한 걸음 물러난 자리,<br />
+            비로소 시작되는 치유.
+          </h2>
+          <p class="font-serif-kr text-sm sm:text-[15px] font-light leading-[1.95] text-[#5C5750] mb-7">
+            우리는 지금처럼 발전이 빠르고 바쁘게 돌아가는 하루 속에서 누구나 잠깐 발을 디뎌 여유를 즐길 수 있는 쉼의 가치를 전합니다. 지친 사람들에게 조용한 위로를 건네고, 일상의 행복과 삶의 질을 높이며, 새로운 영감을 깨우는 것이 우리의 중심입니다.
+          </p>
+          <div class="pt-5 border-t border-[#1E1C19]/10 flex items-center justify-between text-xs text-[#8E887E]">
+            <span>Atelier Pâte &amp; Pause</span>
+            <span class="font-serif-en italic text-sm text-[#1E1C19]">Essence of Calm</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="border-t border-[#1E1C19]/15">
+            <button type="button" class="ethos-row active w-full py-5 sm:py-6 text-left flex items-baseline justify-between gap-3 sound-trigger" data-ethos="0">
+              <div class="flex items-baseline gap-4">
+                <span class="font-serif-en italic text-base text-[#8E887E]">I.</span>
+                <span class="font-serif-kr text-base sm:text-xl font-normal">빠른 하루 속, 잠깐 발 디딜 여유</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#8E887E] shrink-0">Founding Ethos</span>
+            </button>
+
+            <button type="button" class="ethos-row w-full py-5 sm:py-6 text-left flex items-baseline justify-between gap-3 text-[#5C5750] hover:text-[#1E1C19] sound-trigger" data-ethos="1">
+              <div class="flex items-baseline gap-4">
+                <span class="font-serif-en italic text-base text-[#8E887E]">II.</span>
+                <span class="font-serif-kr text-base sm:text-xl font-normal">지친 마음을 어루만지는 치유와 영감</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#8E887E] shrink-0">Core Value</span>
+            </button>
+
+            <button type="button" class="ethos-row w-full py-5 sm:py-6 text-left flex items-baseline justify-between gap-3 text-[#5C5750] hover:text-[#1E1C19] sound-trigger" data-ethos="2">
+              <div class="flex items-baseline gap-4">
+                <span class="font-serif-en italic text-base text-[#8E887E]">III.</span>
+                <span class="font-serif-kr text-base sm:text-xl font-normal">감각의 조합과 깊이를 더하는 다각화</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#8E887E] shrink-0">Trajectory</span>
+            </button>
+
+            <button type="button" class="ethos-row w-full py-5 sm:py-6 text-left flex items-baseline justify-between gap-3 text-[#5C5750] hover:text-[#1E1C19] sound-trigger" data-ethos="3">
+              <div class="flex items-baseline gap-4">
+                <span class="font-serif-en italic text-base text-[#8E887E]">IV.</span>
+                <span class="font-serif-kr text-base sm:text-xl font-normal">직접 만든 빵과 환상적인 공간의 완성</span>
+              </div>
+              <span class="text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#8E887E] shrink-0">Future Craft</span>
+            </button>
+          </div>
+
+          <div id="ethosReadingPane" class="pt-7 sm:pt-9 transition-opacity duration-300">
+            <p id="ethosCaption" class="font-serif-en italic text-lg text-[#48634B] mb-2">
+              Chapter I — The Privilege of a Quiet Step
+            </p>
+            <p id="ethosParagraph" class="font-serif-kr text-sm sm:text-[15.5px] font-light leading-[2] text-[#1E1C19]/85">
+              우리 회사는 지금처럼 발전이 빠르고 바쁜 하루에서 잠깐 발 디뎌서 여유를 즐길 수 있는 가치를 제공하는 설립 이념을 삼고 있습니다. 예쁜 네일을 하고 빵 맛집을 찾아 나서는 고요한 순간처럼, 속도를 늦추는 짧은 쉼표가 하루의 온도를 바꿉니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Official Brand Film Section (#film) -->
+    <section id="film" class="border-t border-[#1E1C19]/10 bg-[#ECE6DA]/60 py-20 sm:py-28 scroll-mt-28">
+      <div class="max-w-5xl mx-auto px-5 sm:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div>
+            <span class="text-[11px] tracking-[0.26em] uppercase text-[#9A783E] block mb-2">
+              Official Brand Film · 00:40
+            </span>
+            <h2 class="font-serif-kr text-2xl sm:text-4xl font-normal tracking-tight">
+              당신을 편안하게, 한 겹씩 쌓이는 위로
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="https://youtu.be/DZGDPRLPskI" target="_blank" rel="noopener noreferrer" class="hover-cue inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#1E1C19]/20 bg-[#F3EFE7] text-[11px] tracking-[0.12em] uppercase text-[#1E1C19] hover:bg-[#1E1C19] hover:text-[#F3EFE7] transition-colors sound-trigger" data-cue="Open YouTube">
+              <span>YouTube에서 보기 ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Cinema Frame (Direct YouTube Embed) -->
+        <div class="film-viewport hover-cue transition-all" id="filmViewport" data-cue="Brand Film">
+          <iframe
+            id="ytBrandPlayer"
+            class="w-full h-full border-0 block"
+            src="https://www.youtube-nocookie.com/embed/DZGDPRLPskI?enablejsapi=1&rel=0&modestbranding=1&playsinline=1"
+            title="네일은 맛있는 빵 먹으러 가자 공식 브랜드 필름"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+          <video id="filmLocalVideoEl" class="hidden w-full h-full object-cover bg-black" controls playsinline></video>
+
+          <!-- Sandbox / Missing-Referer Fallback Overlay -->
+          <div id="filmFallbackOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-5 text-center bg-[#1A1714]">
+            <img
+              src="https://i.ytimg.com/vi/DZGDPRLPskI/hqdefault.jpg"
+              alt="네일은 맛있는 빵 먹으러 가자 브랜드 필름 썸네일"
+              onerror="this.style.display='none'"
+              class="absolute inset-0 w-full h-full object-cover opacity-35 scale-105 blur-[2px] pointer-events-none" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#171512]/95 via-[#171512]/70 to-[#171512]/80 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-md mx-auto flex flex-col items-center">
+              <span class="px-3 py-1 rounded-full bg-[#F4E6A6]/20 border border-[#F4E6A6]/35 text-[10px] tracking-[0.18em] uppercase text-[#F4E6A6] mb-3">
+                Preview Sandbox Notice · YouTube Error 153 보호
+              </span>
+              <h3 class="font-serif-kr text-base sm:text-xl font-normal text-[#F3EFE7] mb-2">
+                미리보기 창에서는 유튜브 보안 정책으로 외부 재생이 제한됩니다
+              </h3>
+              <p class="font-serif-kr text-xs font-light leading-relaxed text-[#F3EFE7]/75 mb-5">
+                실제 웹 주소(HTTPS)로 배포하면 화면 안에서 바로 재생되며, 지금 미리보기에서는 아래 버튼으로 즉시 감상하실 수 있습니다.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <a id="filmDirectYtLink" href="https://youtu.be/DZGDPRLPskI" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F4E6A6] text-[#1E1C19] text-xs font-medium tracking-[0.06em] hover:bg-[#F7ECC0] transition-colors shadow-md sound-trigger">
+                  <span>YouTube에서 바로 보기 ↗</span>
+                </a>
+                <label for="filmLocalMp4Input" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#F3EFE7]/30 bg-[#1E1C19]/75 text-[#F3EFE7] text-xs hover:bg-[#F3EFE7] hover:text-[#1E1C19] transition-colors">
+                  <span>MP4 파일로 재생</span>
+                </label>
+                <input id="filmLocalMp4Input" type="file" accept="video/mp4,video/*" class="hidden" />
+              </div>
+
+              <button type="button" id="retryYtEmbedBtn" class="mt-3.5 text-[11px] text-[#F3EFE7]/55 underline underline-offset-4 hover:text-[#F3EFE7] transition-colors">
+                임베드 플레이어 다시 시도
+              </button>
+            </div>
+          </div>
+
+          <div class="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-center justify-end pointer-events-none gap-2 z-10">
+            <span id="filmChapterTitle" class="px-3 py-1 rounded-full bg-[#F3EFE7]/90 backdrop-blur-md border border-[#1E1C19]/10 text-[10px] sm:text-[11px] font-serif-kr text-[#1E1C19] shadow-sm">
+              00:00 · 바쁜 일상 속에서
+            </span>
+          </div>
+        </div>
+
+        <!-- 6 Chapter Jump Pills -->
+        <div class="mt-4">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1">
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="0">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:00</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">바쁜 일상 &amp; 네일</span>
+            </button>
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="7">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:07</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">쉬어가는 시간</span>
+            </button>
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="11">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:11</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">따뜻한 온기</span>
+            </button>
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="17">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:17</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">한 겹의 위로</span>
+            </button>
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="24">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:24</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">작은 위로</span>
+            </button>
+            <button type="button" class="film-chapter-btn py-2.5 px-3 rounded-lg border border-[#1E1C19]/15 bg-[#F3EFE7] text-left hover:border-[#1E1C19] transition-colors sound-trigger" data-time="34">
+              <span class="block font-mono text-[10px] text-[#8E887E]">00:34</span>
+              <span class="block font-serif-kr text-xs text-[#1E1C19] mt-0.5">당신을 편안하게</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bakery, Object & Spatial Craft (#craft) -->
+    <section id="craft" class="border-t border-[#1E1C19]/10 py-20 sm:py-28 scroll-mt-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-14">
+          <div>
+            <span class="text-[11px] tracking-[0.26em] uppercase text-[#9A783E] block mb-2">
+              From Media Curation to Original Creation
+            </span>
+            <h2 class="font-serif-kr text-2xl sm:text-4xl font-normal tracking-tight">
+              영상의 여운에서 오브제, 공간, 그리고 빵으로
+            </h2>
+          </div>
+          <p class="font-serif-kr text-sm font-light leading-relaxed text-[#5C5750] max-w-md">
+            지금은 시장의 매력적인 요소들을 조합해 매체 형식으로 알리고, 앞으로는 우리가 직접 디자인한 상품과 공간, 그리고 직접 구운 빵으로 우리만의 작품을 빚어냅니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#1E1C19]/10">
+          <article class="p-7 sm:p-11 border-r border-b border-[#1E1C19]/10 flex flex-col justify-between min-h-[220px] hover:bg-[#ECE6DA]/55 transition-colors duration-500">
+            <div>
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8E887E] mb-4">
+                <span>01 · Bakery &amp; ASMR</span>
+                <span>@빵빵-q3b</span>
+              </div>
+              <h3 class="font-serif-kr text-xl font-normal mb-3">빵 맛집 탐방과 편안한 먹방 ASMR</h3>
+              <p class="font-serif-kr text-sm font-light leading-[1.9] text-[#5C5750]">
+                섬세하게 정돈된 네일을 하고 빵 맛집을 탐방하며 자연스럽게 네일을 알리고, 자극 없는 편안한 사운드 중심의 영상으로 시청자에게 잔잔한 휴식을 선물합니다.
+              </p>
+            </div>
+            <div class="pt-5 mt-5">
+              <a href="https://www.youtube.com/@빵빵-q3b" target="_blank" rel="noopener noreferrer" class="editorial-link text-xs tracking-[0.14em] uppercase text-[#1E1C19] sound-trigger">
+                <span>Watch Archive</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="p-7 sm:p-11 border-r border-b border-[#1E1C19]/10 flex flex-col justify-between min-h-[220px] hover:bg-[#ECE6DA]/55 transition-colors duration-500">
+            <div>
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8E887E] mb-4">
+                <span>02 · Nail &amp; Squishy Objects</span>
+                <span>Original Design</span>
+              </div>
+              <h3 class="font-serif-kr text-xl font-normal mb-3">네일 · 말랑이 및 자체 디자인 상품</h3>
+              <p class="font-serif-kr text-sm font-light leading-[1.9] text-[#5C5750]">
+                영상 속에 담긴 네일과 폭신한 말랑이 판매를 시작으로, 회사의 확장과 함께 직접 디자인하고 제작한 오리지널 오브제로 일상의 감각을 채웁니다.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 text-xs tracking-[0.14em] uppercase text-[#8E887E]">
+              <span>Tactile Everyday Objects</span>
+            </div>
+          </article>
+
+          <article class="p-7 sm:p-11 border-r border-b border-[#1E1C19]/10 flex flex-col justify-between min-h-[220px] hover:bg-[#ECE6DA]/55 transition-colors duration-500">
+            <div>
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8E887E] mb-4">
+                <span>03 · Spatial Direction</span>
+                <span>Atmosphere</span>
+              </div>
+              <h3 class="font-serif-kr text-xl font-normal mb-3">빵집 인테리어 분위기와 특별한 공간</h3>
+              <p class="font-serif-kr text-sm font-light leading-[1.9] text-[#5C5750]">
+                환상적인 공간과 서비스를 통해 삶의 질을 높이고 치유를 경험할 수 있도록, 빛과 텍스처가 어우러진 특별한 베이커리 공간 분위기를 구성합니다.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 text-xs tracking-[0.14em] uppercase text-[#8E887E]">
+              <span>Curated Healing Spaces</span>
+            </div>
+          </article>
+
+          <article class="p-7 sm:p-11 border-r border-b border-[#1E1C19]/10 flex flex-col justify-between min-h-[220px] hover:bg-[#ECE6DA]/55 transition-colors duration-500">
+            <div>
+              <div class="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#8E887E] mb-4">
+                <span>04 · Multi-Channel &amp; Signature Bake</span>
+                <span>Our Own Work</span>
+              </div>
+              <h3 class="font-serif-kr text-xl font-normal mb-3">계정 다각화와 직접 만든 우리만의 빵</h3>
+              <p class="font-serif-kr text-sm font-light leading-[1.9] text-[#5C5750]">
+                계정의 작업을 나누어 여러 개 개설하고 깊게 파고들며, 궁극적으로는 우리가 직접 구워낸 빵으로 발전해 우리만의 진정한 작품을 완성합니다.
+              </p>
+            </div>
+            <div class="pt-5 mt-5 text-xs tracking-[0.14em] uppercase text-[#8E887E]">
+              <span>Artisanal Bakery Vision</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Acoustic Sanctuary & Mobile-Ready Slow-Rising Mochi Squishy (#sanctuary) -->
+    <section id="sanctuary" class="bg-[#ECE6DA] border-y border-[#1E1C19]/10 scroll-mt-28">
+      <!-- Part A: Slow-Rising Mochi Squishy Stage -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-10 pt-16 sm:pt-24 pb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-[11px] tracking-[0.26em] uppercase text-[#9A783E] block mb-2">
+              Tactile Object · Slow-Rising Mochi Squishy
+            </span>
+            <h2 class="font-serif-kr text-2xl sm:text-3xl font-normal leading-snug text-[#1E1C19]">
+              손안의 작은 쉼표, 슬로우 라이징 말랑이
+            </h2>
+          </div>
+          <p class="font-serif-kr text-xs sm:text-sm font-light text-[#5C5750]">
+            여러 손가락으로 꾹 누르거나, 폰을 흔들고 스와이프해 폭신한 탄력을 느껴보세요.
+          </p>
+        </div>
+
+        <div class="regular-squishy-stage hover-cue" id="squishyStage" data-cue="Press &amp; Hold">
+          <canvas id="regularSquishyCanvas" aria-label="힘을 부드럽게 흡수하고 천천히 복원되는 슬로우 라이징 말랑이"></canvas>
+
+          <!-- Top-left: 3 pastel tone swatches -->
+          <div class="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3EFE7]/85 backdrop-blur-md border border-[#1E1C19]/10 z-10" role="group" aria-label="말랑이 색상 선택">
+            <button type="button" class="squishy-swatch is-active" data-tone="butter" title="버터 크림" aria-label="버터 크림" style="background: radial-gradient(circle at 35% 30%, #FFFDF6, #F7E5B7);"></button>
+            <button type="button" class="squishy-swatch" data-tone="peach" title="피치 모찌" aria-label="피치 모찌" style="background: radial-gradient(circle at 35% 30%, #FFF8F5, #F7CFC0);"></button>
+            <button type="button" class="squishy-swatch" data-tone="matcha" title="말차 도우" aria-label="말차 도우" style="background: radial-gradient(circle at 35% 30%, #F7FAF2, #C5D9B2);"></button>
+            <span id="squishyToneLabel" class="text-[10px] tracking-[0.04em] text-[#5C5750] pl-1 hidden sm:inline">버터 크림</span>
+          </div>
+
+          <!-- Top-right: Mobile Motion Sensor & Shake Test controls -->
+          <div class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 flex items-center gap-2 z-10">
+            <button type="button" id="motionPermissionBtn" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F3EFE7]/90 backdrop-blur-md border border-[#1E1C19]/20 text-[10px] sm:text-[11px] tracking-[0.04em] text-[#1E1C19] hover:bg-[#1E1C19] hover:text-[#F3EFE7] transition-colors shadow-sm">
+              <span id="motionStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#8E887E]"></span>
+              <span id="motionStatusText">흔들기 센서 켜기</span>
+            </button>
+            <button type="button" id="shakeTestBtn" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#F3EFE7]/90 backdrop-blur-md border border-[#1E1C19]/20 text-[10px] sm:text-[11px] tracking-[0.04em] text-[#1E1C19] hover:bg-[#1E1C19] hover:text-[#F3EFE7] transition-colors shadow-sm sound-trigger">
+              흔들기
+            </button>
+          </div>
+
+          <!-- Bottom-left: Calming squeeze counter -->
+          <div class="absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4 px-3.5 py-1.5 rounded-full bg-[#F3EFE7]/85 backdrop-blur-md border border-[#1E1C19]/10 text-[11px] text-[#1E1C19] pointer-events-none z-10">
+            <span id="squishyCountLabel" class="inline-block font-medium">0번 꾹 누름</span>
+          </div>
+
+          <!-- Bottom-right: Subtle status caption -->
+          <div class="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 px-3.5 py-1.5 rounded-full bg-[#F3EFE7]/85 backdrop-blur-md border border-[#1E1C19]/10 text-[11px] text-[#5C5750] whitespace-nowrap pointer-events-none hidden sm:block">
+            <span id="squishyStatusCaption">여러 곳을 연달아 꾹 누르거나 스와이프해 보세요</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: 6 Distinct ASMR Soundscapes & 12 Harmonic Relief Bubbles -->
+      <div id="asmr-section" class="max-w-5xl mx-auto px-5 sm:px-10 py-14 sm:py-22 border-t border-[#1E1C19]/10 scroll-mt-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-[11px] tracking-[0.26em] uppercase text-[#48634B] block mb-2">
+              Sensory &amp; Acoustic Sanctuary
+            </span>
+            <h2 class="font-serif-kr text-2xl sm:text-3xl font-normal leading-snug">
+              각각의 결이 살아있는 6종 ASMR &amp; 힐링 패드
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs text-[#5C5750] min-w-[200px]">
+            <label for="ambientVol" class="tracking-[0.14em] uppercase text-[10px] shrink-0">Volume</label>
+            <input id="ambientVol" type="range" min="0.05" max="1" step="0.05" value="0.6" class="flex-1 accent-[#1E1C19] cursor-pointer" />
+            <span id="ambientVolVal" class="w-9 text-right font-mono text-[11px]">60%</span>
+          </div>
+        </div>
+
+        <div class="border-t border-[#1E1C19]/15">
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="breeze" data-cue="Wind &amp; Chimes">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">01</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">초원의 산들바람 &amp; 맑은 풍경소리</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">일렁이는 여름 바람결 사이로 청아한 풍경 차임이 울립니다</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="hearth" data-cue="Realistic Campfire">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">02</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">밤의 모닥불 &amp; 타닥거리는 장작</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">일렁이는 불길의 숨결, 잔불의 지글거림, 좌우로 튀는 입체 장작 소리</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="rain" data-cue="Rain &amp; Drops">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">03</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">창가의 고요한 빗소리 &amp; 물방울</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">잔잔한 빗줄기 위로 맑은 물방울이 톡톡 떨어지는 소리</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="bakery" data-cue="Warm Bakery">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">04</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">갓 구운 빵 크러스트 &amp; 오븐의 온기</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">포근한 오븐의 저음과 갓 꺼낸 바게트 껍질이 식으며 바스락거리는 소리</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="forest" data-cue="Night Forest">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">05</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">새벽 숲속 귀뚜라미 &amp; 밤공기</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">고요한 새벽 산들바람 사이로 입체감 있게 울리는 귀뚜라미 소리</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+
+          <button type="button" class="ambient-row hover-cue w-full py-5 px-3 border-b border-[#1E1C19]/10 flex items-center justify-between text-left hover:bg-[#F3EFE7]/75 transition-colors" data-ambient="stream" data-cue="Babbling Brook">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="font-serif-en italic text-base text-[#8E887E]">06</span>
+                <span class="font-serif-kr text-sm sm:text-base font-normal">잔잔한 시냇물 &amp; 조약돌 물결</span>
+              </div>
+              <p class="text-xs text-[#8E887E] mt-1 pl-7">조약돌 사이를 부드럽게 감돌며 흐르는 맑은 시냇물 소리</p>
+            </div>
+            <span class="ambient-status text-[11px] tracking-[0.16em] uppercase text-[#5C5750] shrink-0 ml-3">Listen</span>
+          </button>
+        </div>
+
+        <!-- 12 Harmonic Relief Bubbles -->
+        <div class="mt-12 pt-9 border-t border-[#1E1C19]/12">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-[10px] tracking-[0.22em] uppercase text-[#9A783E] block">Harmonic Relief Orbs</span>
+              <h3 class="font-serif-kr text-base sm:text-lg font-normal text-[#1E1C19]">12음계 힐링 버블 패드</h3>
+            </div>
+            <button type="button" id="resetBubblesBtn" class="editorial-link hover-cue text-[11px] tracking-[0.14em] uppercase text-[#5C5750] hover:text-[#1E1C19]" data-cue="Restore All">
+              <span>Restore All</span>
+            </button>
+          </div>
+          <div id="reliefBubbleGrid" class="grid grid-cols-6 sm:grid-cols-12 gap-2.5 sm:gap-3.5" role="group" aria-label="12구 힐링 버블 패드"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact & Sponsorship (#contact) -->
+    <section id="contact" class="max-w-4xl mx-auto px-5 sm:px-10 py-20 sm:py-28 scroll-mt-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#1E1C19]/15 mb-9">
+        <div>
+          <span class="text-[11px] tracking-[0.26em] uppercase text-[#9A783E] block mb-2">
+            Contact &amp; Sponsorship
+          </span>
+          <h2 class="font-serif-kr text-2xl sm:text-3xl font-normal tracking-tight">
+            협찬 및 제품 · 공간 협업 문의
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs">
+          <button type="button" id="copyMailBtn" class="editorial-link text-[#1E1C19] font-medium sound-trigger">
+            <span>nailgotoeatbread@gmail.com</span>
+            <span class="text-[#8E887E] text-[11px]">(Copy)</span>
+          </button>
+          <span class="text-[#1E1C19]/20">|</span>
+          <a href="https://www.youtube.com/@빵빵-q3b" target="_blank" rel="noopener noreferrer" class="editorial-link text-[#5C5750] hover:text-[#1E1C19] sound-trigger">
+            <span>@빵빵-q3b</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <form id="singleContactForm" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="fixedRecipient" class="block text-[10px] tracking-[0.2em] uppercase text-[#8E887E] mb-2">
+              Recipient (Fixed Official Desk)
+            </label>
+            <input type="email" id="fixedRecipient" value="nailgotoeatbread@gmail.com" readonly class="w-full py-3 px-0 bg-transparent border-0 border-b border-[#1E1C19]/25 text-sm font-medium text-[#1E1C19] focus:outline-none cursor-default" />
+          </div>
+
+          <div>
+            <label for="contactCategory" class="block text-[10px] tracking-[0.2em] uppercase text-[#8E887E] mb-2">
+              Category
+            </label>
+            <select id="contactCategory" class="w-full py-3 px-0 bg-transparent border-0 border-b border-[#1E1C19]/25 text-sm text-[#1E1C19] focus:outline-none focus:border-[#1E1C19] sound-trigger">
+              <option value="유튜브 @빵빵-q3b 협찬 문의">유튜브 @빵빵-q3b 협찬 문의</option>
+              <option value="네일 · 말랑이 및 자체 디자인 상품 문의">네일 · 말랑이 및 자체 디자인 상품 문의</option>
+              <option value="공간 인테리어 및 베이커리 협업">공간 인테리어 및 베이커리 협업</option>
+              <option value="기타 브랜드 제휴 문의">기타 브랜드 제휴 문의</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="senderName" class="block text-[10px] tracking-[0.2em] uppercase text-[#8E887E] mb-2">
+            Name / Brand
+          </label>
+          <input type="text" id="senderName" placeholder="성함 또는 브랜드명을 입력해 주세요" required class="w-full py-3 px-0 bg-transparent border-0 border-b border-[#1E1C19]/25 text-sm text-[#1E1C19] placeholder:text-[#8E887E]/70 focus:outline-none focus:border-[#1E1C19]" />
+        </div>
+
+        <div>
+          <label for="contactMessage" class="block text-[10px] tracking-[0.2em] uppercase text-[#8E887E] mb-2">
+            Message
+          </label>
+          <textarea id="contactMessage" rows="4" placeholder="전하고 싶은 제안이나 문의 내용을 자유롭게 남겨주세요." required class="w-full py-3 px-0 bg-transparent border-0 border-b border-[#1E1C19]/25 text-sm text-[#1E1C19] placeholder:text-[#8E887E]/70 focus:outline-none focus:border-[#1E1C19] resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <button type="submit" class="px-8 py-3.5 rounded-full bg-[#1E1C19] text-[#F3EFE7] text-xs tracking-[0.14em] uppercase hover:bg-[#36322D] transition-colors sound-trigger">
+            메일 앱으로 발송하기
+          </button>
+          <button type="button" id="gmailDirectBtn" class="px-8 py-3.5 rounded-full border border-[#1E1C19]/25 text-[#1E1C19] text-xs tracking-[0.14em] uppercase hover:bg-[#F4E6A6]/65 transition-colors sound-trigger">
+            Gmail 웹으로 발송하기
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#1E1C19]/10 bg-[#F3EFE7] px-5 sm:px-10 py-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#5C5750]">
+      <div>
+        <span class="font-serif-kr text-sm text-[#1E1C19] block mb-1">네일은 맛있는 빵 먹으러 가자</span>
+        <span>A Quiet Pause, Carried on Summer Breeze · nailgotoeatbread@gmail.com</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://www.youtube.com/@빵빵-q3b" target="_blank" rel="noopener noreferrer" class="editorial-link text-[#1E1C19] sound-trigger">
+          <span>YouTube @빵빵-q3b</span>
+          <span>↗</span>
+        </a>
+        <span>© 2026 Atelier Pâte &amp; Pause</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Toast Notification -->
+  <div id="toastNotice" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-3 opacity-0 pointer-events-none px-5 py-2.5 rounded-full bg-[#1E1C19] text-[#F3EFE7] text-xs tracking-wide transition-all duration-300 z-[120] text-center max-w-[90vw]"></div>
+
+  <script>
+    (function () {
+      const OFFICIAL_EMAIL = 'nailgotoeatbread@gmail.com';
+      const CHIME_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0];
+      const HARMONIC_NOTES = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
+
+      /* Safe Haptic Helper */
+      function triggerHaptic(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (e) {}
+      }
+
+      /* 1. Toast Notification */
+      const toastEl = document.getElementById('toastNotice');
+      let toastTimer = null;
+      function showToast(msg) {
+        try {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.remove('opacity-0', 'translate-y-3');
+          toastEl.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('opacity-100', 'translate-y-0');
+            toastEl.classList.add('opacity-0', 'translate-y-3');
+          }, 3000);
+        } catch (e) {}
+      }
+
+      /* 2. Safe Web Audio API Engine */
+      let audioCtx = null;
+      let audioEnabled = true;
+      let chimeIndex = 0;
+
+      function getCtx() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function unlockAudioFromGesture() {
+        try {
+          const ctx = getCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      window.addEventListener('pointerdown', unlockAudioFromGesture, { passive: true });
+      window.addEventListener('touchstart', unlockAudioFromGesture, { passive: true });
+      window.addEventListener('keydown', unlockAudioFromGesture, { passive: true });
+
+      function playClickChime(customFreq) {
+        if (!audioEnabled) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        try {
+          const now = ctx.currentTime;
+          const freq = customFreq || CHIME_SCALE[chimeIndex % CHIME_SCALE.length];
+          chimeIndex++;
+
+          const osc = ctx.createOscillator();
+          const subOsc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const subGain = ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          subOsc.type = 'triangle';
+          subOsc.frequency.setValueAtTime(freq * 2, now);
+
+          subGain.gain.setValueAtTime(0.014, now);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+
+          osc.connect(gain);
+          subOsc.connect(subGain);
+          subGain.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + 1.0);
+          subOsc.stop(now + 1.0);
+        } catch (e) {}
+      }
+
+      /* Warm ascending harmonic chord played when parting the Welcome Curtain */
+      function playWelcomeRevealChord() {
+        if (!audioEnabled) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        try {
+          const now = ctx.currentTime;
+          const chordNotes = [523.25, 659.25, 783.99, 987.77, 1174.66]; // Cmaj9 gentle shimmer
+          chordNotes.forEach((freq, idx) => {
+            const startAt = now + idx * 0.085;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startAt);
+            g.gain.setValueAtTime(0.0001, startAt);
+            g.gain.linearRampToValueAtTime(0.042, startAt + 0.06);
+            g.gain.exponentialRampToValueAtTime(0.0001, startAt + 2.2);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(startAt);
+            osc.stop(startAt + 2.3);
+          });
+        } catch (e) {}
+      }
+
+      /* ==========================================================================
+         0. SENSORY WELCOME SCREEN / INTRO CURTAIN CONTROLLER
+         ========================================================================== */
+      let welcomeActive = true;
+      let startDistinctAmbient = function () {};
+
+      try {
+        const welcomeCurtain = document.getElementById('welcomeCurtain');
+        const welcomeCanvas = document.getElementById('welcomeAmbientCanvas');
+        const ritualHoldBtn = document.getElementById('ritualHoldBtn');
+        const ritualProgressCircle = document.getElementById('ritualProgressCircle');
+        const ritualHaloGlow = document.getElementById('ritualHaloGlow');
+        const ritualPercentText = document.getElementById('ritualPercentText');
+        const ritualMainText = document.getElementById('ritualMainText');
+        const ritualSubText = document.getElementById('ritualSubText');
+        const enterWithSoundBtn = document.getElementById('enterWithSoundBtn');
+        const enterInstantBtn = document.getElementById('enterInstantBtn');
+        const replayWelcomeBtn = document.getElementById('replayWelcomeBtn');
+        const welcomeTimeClock = document.getElementById('welcomeTimeClock');
+
+        const CIRCLE_CIRCUMFERENCE = 2 * Math.PI * 74; // ~464.96
+        const HOLD_DURATION_MS = 1150;
+        let holdProgress = 0;
+        let isHolding = false;
+        let holdStartTime = 0;
+        let holdRafId = null;
+        let lastHoldTickPct = 0;
+
+        /* Live calm clock in welcome header */
+        function updateWelcomeClock() {
+          if (!welcomeTimeClock) return;
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          welcomeTimeClock.textContent = `SEOUL · ${hh}:${mm}`;
+        }
+        updateWelcomeClock();
+        setInterval(updateWelcomeClock, 15000);
+
+        /* Ambient Sun-Dappled Meadow & Golden Flour Dust Canvas */
+        if (welcomeCanvas) {
+          const wCtx = welcomeCanvas.getContext('2d');
+          let ww = window.innerWidth;
+          let wh = window.innerHeight;
+          let pointerX = ww * 0.5;
+          let pointerY = wh * 0.42;
+          let smoothPX = pointerX;
+          let smoothPY = pointerY;
+
+          const particles = [];
+          const PARTICLE_COUNT = 54;
+          for (let i = 0; i < PARTICLE_COUNT; i++) {
+            particles.push({
+              x: Math.random() * 1920,
+              y: Math.random() * 1080,
+              r: 1.2 + Math.random() * 2.8,
+              vx: 0.14 + Math.random() * 0.35,
+              vy: -0.18 - Math.random() * 0.25,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.25 + Math.random() * 0.5
+            });
+          }
+
+          const blades = [];
+          const BLADE_COUNT = 46;
+          for (let i = 0; i < BLADE_COUNT; i++) {
+            blades.push({
+              xNorm: i / (BLADE_COUNT - 1),
+              heightNorm: 0.06 + ((i * 19) % 11) * 0.008,
+              phase: i * 0.42,
+              swayAmp: 12 + (i % 5) * 3.5
+            });
+          }
+
+          function resizeWelcomeCanvas() {
+            ww = window.innerWidth;
+            wh = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            welcomeCanvas.width = Math.round(ww * dpr);
+            welcomeCanvas.height = Math.round(wh * dpr);
+            wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resizeWelcomeCanvas();
+          window.addEventListener('resize', resizeWelcomeCanvas);
+
+          window.addEventListener('pointermove', (e) => {
+            if (!welcomeActive) return;
+            pointerX = e.clientX;
+            pointerY = e.clientY;
+          }, { passive: true });
+
+          window.addEventListener('touchmove', (e) => {
+            if (!welcomeActive || !e.touches || !e.touches[0]) return;
+            pointerX = e.touches[0].clientX;
+            pointerY = e.touches[0].clientY;
+          }, { passive: true });
+
+          function renderWelcomeAmbient(nowMs) {
+            if (welcomeActive && ww > 0 && wh > 0) {
+              const t = nowMs * 0.001;
+              smoothPX += (pointerX - smoothPX) * 0.06;
+              smoothPY += (pointerY - smoothPY) * 0.06;
+
+              wCtx.clearRect(0, 0, ww, wh);
+
+              // Interactive warm sun-beam glow following cursor/touch
+              const sunRadius = Math.max(ww, wh) * 0.46;
+              const sunGrad = wCtx.createRadialGradient(smoothPX, smoothPY, 10, smoothPX, smoothPY, sunRadius);
+              sunGrad.addColorStop(0, 'rgba(244, 230, 166, 0.46)');
+              sunGrad.addColorStop(0.5, 'rgba(244, 230, 166, 0.14)');
+              sunGrad.addColorStop(1, 'rgba(243, 239, 231, 0)');
+              wCtx.fillStyle = sunGrad;
+              wCtx.fillRect(0, 0, ww, wh);
+
+              // Subtle horizon meadow grass silhouette swaying in summer wind
+              const windGust = Math.sin(t * 0.95) * 0.5 + 0.5;
+              wCtx.strokeStyle = 'rgba(72, 99, 75, 0.18)';
+              wCtx.lineCap = 'round';
+              for (let i = 0; i < blades.length; i++) {
+                const b = blades[i];
+                const bx = b.xNorm * ww;
+                const by = wh;
+                const bh = b.heightNorm * wh;
+                const sway = Math.sin(t * 1.7 + b.phase) * b.swayAmp + windGust * 14;
+                wCtx.lineWidth = 1.6;
+                wCtx.beginPath();
+                wCtx.moveTo(bx, by);
+                wCtx.quadraticCurveTo(bx + sway * 0.45, by - bh * 0.55, bx + sway, by - bh);
+                wCtx.stroke();
+              }
+
+              // Floating golden flour & sunlit meadow motes
+              for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx + Math.sin(t * 0.8 + p.phase) * 0.18;
+                p.y += p.vy;
+                if (p.x > ww + 20) p.x = -20;
+                if (p.y < -20) {
+                  p.y = wh + 20;
+                  p.x = Math.random() * ww;
+                }
+
+                const twinkle = 0.65 + Math.sin(t * 2.1 + p.phase) * 0.35;
+                wCtx.beginPath();
+                wCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                wCtx.fillStyle = `rgba(186, 150, 78, ${p.alpha * twinkle})`;
+                wCtx.fill();
+              }
+            }
+            requestAnimationFrame(renderWelcomeAmbient);
+          }
+          requestAnimationFrame(renderWelcomeAmbient);
+        }
+
+        function setRitualRingProgress(progress01) {
+          const clamped = Math.max(0, Math.min(1, progress01));
+          if (ritualProgressCircle) {
+            ritualProgressCircle.style.strokeDashoffset = String(CIRCLE_CIRCUMFERENCE * (1 - clamped));
+          }
+          if (ritualHaloGlow) {
+            ritualHaloGlow.style.transform = `scale(${0.98 + clamped * 0.32})`;
+          }
+          const pct = Math.round(clamped * 100);
+          if (ritualPercentText) {
+            ritualPercentText.textContent = clamped > 0.01 ? `${pct}%` : 'Hold · 1.2s';
+          }
+        }
+
+        function completeWelcomeEntry(withAmbientSound) {
+          if (!welcomeActive) return;
+          welcomeActive = false;
+          isHolding = false;
+          cancelAnimationFrame(holdRafId);
+
+          unlockAudioFromGesture();
+          triggerHaptic([18, 35, 24]);
+          playWelcomeRevealChord();
+
+          if (withAmbientSound && typeof startDistinctAmbient === 'function') {
+            setTimeout(() => startDistinctAmbient('breeze'), 350);
+          }
+
+          if (welcomeCurtain) {
+            welcomeCurtain.classList.add('is-parted');
+          }
+          document.body.classList.remove('welcome-locked');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function reopenWelcomeCurtain() {
+          welcomeActive = true;
+          holdProgress = 0;
+          lastHoldTickPct = 0;
+          setRitualRingProgress(0);
+          if (ritualMainText) ritualMainText.textContent = '잠시 숨 고르기';
+          if (ritualSubText) ritualSubText.textContent = '꾹 눌러 입장하기';
+          if (welcomeCurtain) {
+            welcomeCurtain.classList.remove('is-parted');
+          }
+          document.body.classList.add('welcome-locked');
+        }
+
+        function stepHoldAnimation(nowMs) {
+          if (!isHolding || !welcomeActive) return;
+          const elapsed = nowMs - holdStartTime;
+          holdProgress = Math.min(1, elapsed / HOLD_DURATION_MS);
+          setRitualRingProgress(holdProgress);
+
+          const currentQuarter = Math.floor(holdProgress * 4);
+          if (currentQuarter > lastHoldTickPct && currentQuarter < 4) {
+            lastHoldTickPct = currentQuarter;
+            triggerHaptic(10);
+            playClickChime(CHIME_SCALE[currentQuarter % CHIME_SCALE.length]);
+          }
+
+          if (holdProgress >= 1) {
+            if (ritualMainText) ritualMainText.textContent = '환영합니다';
+            if (ritualSubText) ritualSubText.textContent = '아틀리에로 입장합니다';
+            completeWelcomeEntry(false);
+            return;
+          }
+          holdRafId = requestAnimationFrame(stepHoldAnimation);
+        }
+
+        function startHoldRitual(e) {
+          if (e && e.cancelable) e.preventDefault();
+          if (!welcomeActive) return;
+          unlockAudioFromGesture();
+          isHolding = true;
+          holdStartTime = performance.now() - holdProgress * HOLD_DURATION_MS;
+          if (ritualHoldBtn) ritualHoldBtn.classList.add('is-holding');
+          if (ritualMainText) ritualMainText.textContent = '숨을 고르는 중...';
+          if (ritualSubText) ritualSubText.textContent = '조금만 더 눌러주세요';
+          triggerHaptic(14);
+          playClickChime(523.25);
+          cancelAnimationFrame(holdRafId);
+          holdRafId = requestAnimationFrame(stepHoldAnimation);
+        }
+
+        function cancelHoldRitual() {
+          if (!isHolding) return;
+          isHolding = false;
+          cancelAnimationFrame(holdRafId);
+          if (ritualHoldBtn) ritualHoldBtn.classList.remove('is-holding');
+          if (welcomeActive && holdProgress < 1) {
+            if (ritualMainText) ritualMainText.textContent = '잠시 숨 고르기';
+            if (ritualSubText) ritualSubText.textContent = '꾹 눌러 입장하기';
+            // Smoothly decay progress ring if released early
+            const decayStep = () => {
+              if (isHolding || !welcomeActive) return;
+              holdProgress *= 0.84;
+              if (holdProgress < 0.01) {
+                holdProgress = 0;
+                lastHoldTickPct = 0;
+                setRitualRingProgress(0);
+                return;
+              }
+              setRitualRingProgress(holdProgress);
+              requestAnimationFrame(decayStep);
+            };
+            requestAnimationFrame(decayStep);
+          }
+        }
+
+        if (ritualHoldBtn) {
+          ritualHoldBtn.addEventListener('pointerdown', startHoldRitual);
+          window.addEventListener('pointerup', cancelHoldRitual);
+          window.addEventListener('pointercancel', cancelHoldRitual);
+
+          // Keyboard accessibility (Space / Enter)
+          ritualHoldBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              completeWelcomeEntry(false);
+            }
+          });
+        }
+
+        if (enterWithSoundBtn) {
+          enterWithSoundBtn.addEventListener('click', () => {
+            completeWelcomeEntry(true);
+            showToast('산들바람 & 풍경소리 ASMR과 함께 입장했습니다.');
+          });
+        }
+
+        if (enterInstantBtn) {
+          enterInstantBtn.addEventListener('click', () => {
+            completeWelcomeEntry(false);
+          });
+        }
+
+        if (replayWelcomeBtn) {
+          replayWelcomeBtn.addEventListener('click', () => {
+            reopenWelcomeCurtain();
+          });
+        }
+      } catch (e) {
+        // Failsafe: never leave body locked if welcome initialization errors
+        document.body.classList.remove('welcome-locked');
+      }
+
+      /* 3. Scroll Progress & Desktop Cursor Halo */
+      try {
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+          if (!scrollProgress) return;
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }, { passive: true });
+
+        const cursorHalo = document.getElementById('cursorHalo');
+        const cursorCueLabel = document.getElementById('cursorCueLabel');
+        if (cursorHalo && cursorCueLabel && window.matchMedia('(hover: hover)').matches) {
+          let cursorX = -100, cursorY = -100, haloX = -100, haloY = -100;
+          window.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+          }, { passive: true });
+
+          function animateHalo() {
+            haloX += (cursorX - haloX) * 0.22;
+            haloY += (cursorY - haloY) * 0.22;
+            cursorHalo.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%)`;
+            requestAnimationFrame(animateHalo);
+          }
+          requestAnimationFrame(animateHalo);
+
+          document.addEventListener('mouseover', (e) => {
+            const cueEl = e.target.closest('[data-cue]');
+            const interactiveEl = e.target.closest('a, button, input, select, textarea, label, .hover-cue');
+            if (cueEl) {
+              const label = cueEl.getAttribute('data-cue');
+              if (label) {
+                cursorCueLabel.textContent = label;
+                cursorHalo.classList.add('has-label', 'is-hovering');
+                return;
+              }
+            }
+            if (interactiveEl) {
+              cursorCueLabel.textContent = '';
+              cursorHalo.classList.remove('has-label');
+              cursorHalo.classList.add('is-hovering');
+            } else {
+              cursorCueLabel.textContent = '';
+              cursorHalo.classList.remove('has-label', 'is-hovering');
+            }
+          });
+        }
+      } catch (e) {}
+
+      /* 4. Module A: Windswept Summer Tree Canvas + Breeze Audio (Mouse & Touch) */
+      let stopTreeHoverAudio = function () {};
+      try {
+        const treeCanvas = document.getElementById('windsweptTreeCanvas');
+        const frameEl = document.getElementById('treeParallaxFrame');
+        let treeHoverActive = false;
+        let treeHoverEngine = null;
+        let treeChimeTimer = null;
+
+        function ensureTreeHoverEngine() {
+          const ctx = getCtx();
+          if (!ctx) return null;
+          if (treeHoverEngine) return treeHoverEngine;
+
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+          masterGain.connect(ctx.destination);
+
+          const length = ctx.sampleRate * 3;
+          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            data[i] = (b0 + b1 + b2) * 0.55;
+          }
+
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = buffer;
+          noiseSrc.loop = true;
+
+          const windFilter = ctx.createBiquadFilter();
+          windFilter.type = 'bandpass';
+          windFilter.frequency.setValueAtTime(340, ctx.currentTime);
+          windFilter.Q.setValueAtTime(0.8, ctx.currentTime);
+
+          noiseSrc.connect(windFilter);
+          windFilter.connect(masterGain);
+          noiseSrc.start();
+
+          treeHoverEngine = { ctx, masterGain, windFilter };
+          return treeHoverEngine;
+        }
+
+        function triggerTreeWhisperChime() {
+          if (!treeHoverActive || !audioEnabled) return;
+          const engine = ensureTreeHoverEngine();
+          if (!engine || engine.ctx.state !== 'running') return;
+          const { ctx, masterGain } = engine;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+          const freq = notes[Math.floor(Math.random() * notes.length)];
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 2.2);
+        }
+
+        function startTreeHoverAudio() {
+          if (!audioEnabled) return;
+          treeHoverActive = true;
+          const engine = ensureTreeHoverEngine();
+          if (!engine) return;
+          if (engine.ctx.state === 'suspended') engine.ctx.resume().catch(() => {});
+          const now = engine.ctx.currentTime;
+          engine.masterGain.gain.cancelScheduledValues(now);
+          engine.masterGain.gain.setValueAtTime(Math.max(0.0001, engine.masterGain.gain.value), now);
+          engine.masterGain.gain.linearRampToValueAtTime(0.18, now + 0.5);
+          clearInterval(treeChimeTimer);
+          treeChimeTimer = setInterval(triggerTreeWhisperChime, 2600);
+        }
+
+        stopTreeHoverAudio = function () {
+          treeHoverActive = false;
+          clearInterval(treeChimeTimer);
+          treeChimeTimer = null;
+          if (!treeHoverEngine) return;
+          try {
+            const { ctx, masterGain } = treeHoverEngine;
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+          } catch (e) {}
+        };
+
+        if (treeCanvas) {
+          const ctx = treeCanvas.getContext('2d');
+          let width = 640, height = 400;
+          let mouseNormX = 0, mouseNormY = 0;
+          let smoothMouseX = 0, smoothMouseY = 0;
+
+          const foliageClusters = [];
+          const tiers = 22;
+          for (let t = 0; t < tiers; t++) {
+            const progress = t / (tiers - 1);
+            const baseY = 0.14 + progress * 0.62;
+            const spread = Math.sin(progress * Math.PI * 0.85) * 0.34 + 0.05;
+            const plumesInTier = 6 + Math.floor(spread * 24);
+            for (let p = 0; p < plumesInTier; p++) {
+              const sideBias = (p / plumesInTier) - 0.34;
+              foliageClusters.push({
+                xNorm: 0.43 + sideBias * spread * 2.35 + (Math.sin(t * 7 + p * 3) * 0.025),
+                yNorm: baseY + (Math.cos(t * 5 + p * 11) * 0.022),
+                len: (0.045 + spread * 0.15) * (0.75 + ((t + p) % 5) * 0.1),
+                thickness: 4.5 + ((t * 3 + p) % 6) * 1.4,
+                phase: t * 0.45 + p * 0.7,
+                windFactor: 0.4 + Math.max(0, sideBias + 0.35) * 1.35,
+                isSunlitRight: sideBias > 0.02,
+                isMidHighlight: sideBias > -0.05 && sideBias <= 0.18 && progress > 0.25 && progress < 0.78,
+                layer: p % 3
+              });
+            }
+          }
+          foliageClusters.sort((a, b) => a.layer - b.layer);
+
+          function resizeTreeCanvas() {
+            const rect = treeCanvas.getBoundingClientRect();
+            width = rect.width || 640;
+            height = rect.height || 400;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            treeCanvas.width = Math.round(width * dpr);
+            treeCanvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          resizeTreeCanvas();
+          if ('ResizeObserver' in window) new ResizeObserver(resizeTreeCanvas).observe(treeCanvas);
+          else window.addEventListener('resize', resizeTreeCanvas);
+
+          function updatePointerWind(clientX, clientY) {
+            if (!frameEl) return;
+            const r = frameEl.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              mouseNormX = ((clientX - r.left) / r.width - 0.5) * 2;
+              mouseNormY = ((clientY - r.top) / r.height - 0.5) * 2;
+            }
+          }
+
+          if (frameEl) {
+            frameEl.addEventListener('mouseenter', () => startTreeHoverAudio(), { passive: true });
+            frameEl.addEventListener('mousemove', (e) => updatePointerWind(e.clientX, e.clientY), { passive: true });
+            frameEl.addEventListener('mouseleave', () => {
+              mouseNormX = 0; mouseNormY = 0;
+              stopTreeHoverAudio();
+            }, { passive: true });
+            frameEl.addEventListener('touchstart', (e) => {
+              unlockAudioFromGesture();
+              startTreeHoverAudio();
+              if (e.touches && e.touches[0]) updatePointerWind(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            frameEl.addEventListener('touchmove', (e) => {
+              if (e.touches && e.touches[0]) updatePointerWind(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            frameEl.addEventListener('touchend', () => {
+              mouseNormX = 0; mouseNormY = 0;
+              stopTreeHoverAudio();
+            }, { passive: true });
+            frameEl.addEventListener('click', () => {
+              unlockAudioFromGesture();
+              startTreeHoverAudio();
+              playClickChime(659.25);
+            });
+          }
+
+          function drawTreeScene(nowMs) {
+            if (width > 0 && height > 0) {
+              const t = nowMs * 0.001;
+              smoothMouseX += (mouseNormX - smoothMouseX) * 0.06;
+              smoothMouseY += (mouseNormY - smoothMouseY) * 0.06;
+
+              const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.88);
+              skyGrad.addColorStop(0, '#134688');
+              skyGrad.addColorStop(0.55, '#1F5FA8');
+              skyGrad.addColorStop(1, '#3D7CC2');
+              ctx.fillStyle = skyGrad;
+              ctx.fillRect(0, 0, width, height);
+
+              const horizonY = height * 0.855 + smoothMouseY * 4;
+              const meadowGrad = ctx.createLinearGradient(0, horizonY - 8, 0, height);
+              meadowGrad.addColorStop(0, '#A6BC7B');
+              meadowGrad.addColorStop(0.45, '#8DA862');
+              meadowGrad.addColorStop(1, '#6E8B49');
+              ctx.fillStyle = meadowGrad;
+              ctx.fillRect(0, horizonY, width, height - horizonY);
+
+              const trunkBaseX = width * 0.435 + smoothMouseX * 8;
+              const trunkBaseY = horizonY + height * 0.04;
+              ctx.beginPath();
+              ctx.moveTo(trunkBaseX - width * 0.015, trunkBaseY - 2);
+              ctx.lineTo(trunkBaseX - width * 0.36, trunkBaseY + height * 0.03);
+              ctx.lineTo(trunkBaseX - width * 0.28, trunkBaseY + height * 0.075);
+              ctx.lineTo(trunkBaseX + width * 0.025, trunkBaseY + height * 0.02);
+              ctx.closePath();
+              ctx.fillStyle = 'rgba(22, 34, 24, 0.55)';
+              ctx.fill();
+
+              const trunkTopY = height * 0.24;
+              ctx.beginPath();
+              ctx.moveTo(trunkBaseX - width * 0.026, trunkBaseY);
+              ctx.quadraticCurveTo(trunkBaseX - width * 0.012, height * 0.56, trunkBaseX - width * 0.004, trunkTopY);
+              ctx.lineTo(trunkBaseX + width * 0.006, trunkTopY);
+              ctx.quadraticCurveTo(trunkBaseX + width * 0.014, height * 0.56, trunkBaseX + width * 0.028, trunkBaseY);
+              ctx.closePath();
+              ctx.fillStyle = '#2B2822';
+              ctx.fill();
+
+              const gust = Math.sin(t * 1.15) * 0.5 + 0.5;
+              for (let i = 0; i < foliageClusters.length; i++) {
+                const c = foliageClusters[i];
+                const wave = Math.sin(t * 2.1 + c.phase) * 0.5 + Math.cos(t * 1.3 + c.phase * 0.6) * 0.5;
+                const swayX = (14 + gust * 18 + wave * 9 + smoothMouseX * 14) * c.windFactor;
+                const swayY = (wave * 4.5 + smoothMouseY * 5) * c.windFactor;
+
+                const startX = c.xNorm * width + smoothMouseX * 8;
+                const startY = c.yNorm * height + smoothMouseY * 5;
+                const lenPx = c.len * width;
+
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.quadraticCurveTo(
+                  startX + lenPx * 0.52 + swayX * 0.55,
+                  startY - lenPx * 0.14 + swayY * 0.4,
+                  startX + lenPx + swayX,
+                  startY - lenPx * 0.06 + swayY
+                );
+                ctx.lineCap = 'round';
+                ctx.lineWidth = c.thickness;
+
+                if (c.layer === 0) ctx.strokeStyle = '#183C26';
+                else if (c.isMidHighlight) ctx.strokeStyle = '#538945';
+                else if (c.isSunlitRight) ctx.strokeStyle = c.layer === 2 ? '#8AB85C' : '#3C6E3B';
+                else ctx.strokeStyle = '#244E31';
+                ctx.stroke();
+              }
+
+              ctx.fillStyle = 'rgba(182, 214, 126, 0.72)';
+              for (let p = 0; p < 12; p++) {
+                const loopT = (t * 0.14 + p * 0.083) % 1;
+                const px = width * (0.45 + loopT * 0.56);
+                const py = height * (0.24 + ((p * 37) % 52) * 0.01) + Math.sin(t * 2.4 + p) * 12;
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(t * 2.2 + p);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 3.2, 1.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              }
+            }
+            requestAnimationFrame(drawTreeScene);
+          }
+          requestAnimationFrame(drawTreeScene);
+        }
+      } catch (e) {}
+
+      /* 5. Module B: Brand Philosophy & Ethos Index */
+      try {
+        const ethosData = [
+          {
+            caption: 'Chapter I — The Privilege of a Quiet Step',
+            paragraph: '우리 회사는 지금처럼 발전이 빠르고 바쁜 하루에서 잠깐 발 디뎌서 여유를 즐길 수 있는 가치를 제공하는 설립 이념을 삼고 있습니다. 예쁜 네일을 하고 빵 맛집을 찾아 나서는 고요한 순간처럼, 속도를 늦추는 짧은 쉼표가 하루의 온도를 바꿉니다.'
+          },
+          {
+            caption: 'Chapter II — Healing, Joy & Inspiration',
+            paragraph: '지친 사람들에게 조용한 위로를 건네고, 일상의 행복과 삶의 질을 높이며, 새로운 영감을 깨우는 것이 우리의 핵심 가치입니다. 감각적인 색채와 따뜻한 온기, 자극 없는 편안한 사운드로 마음이 머물 수 있는 쉼터를 만듭니다.'
+          },
+          {
+            caption: 'Chapter III — Curated Media & Multi-Channel Depth',
+            paragraph: '현재는 시장의 매력적인 요소들을 조합해 네일·빵 맛집 탐방·ASMR·말랑이 오브제를 하나의 매체 형식으로 알리고 있습니다. 나아가 계정의 작업을 세분화해 여러 개 개설하고 각 분야를 깊게 파고들며 브랜드의 스펙트럼을 넓혀갑니다.'
+          },
+          {
+            caption: 'Chapter IV — Handcrafted Bread & Wonderful Spaces',
+            paragraph: '궁극적으로 우리는 직접 디자인한 상품과 인테리어 분위기, 그리고 우리가 직접 구워낸 빵으로 발전해 우리만의 작품을 완성하고자 합니다. 환상적인 공간과 서비스가 어우러진 진정한 아틀리에로 나아갑니다.'
+          }
+        ];
+
+        const ethosRows = document.querySelectorAll('.ethos-row');
+        const ethosCaption = document.getElementById('ethosCaption');
+        const ethosParagraph = document.getElementById('ethosParagraph');
+        const ethosPane = document.getElementById('ethosReadingPane');
+
+        ethosRows.forEach((row) => {
+          row.addEventListener('click', () => {
+            const idx = Number(row.getAttribute('data-ethos'));
+            const item = ethosData[idx];
+            if (!item) return;
+
+            ethosRows.forEach((r) => {
+              r.classList.remove('active');
+              r.classList.add('text-[#5C5750]');
+            });
+            row.classList.add('active');
+            row.classList.remove('text-[#5C5750]');
+
+            if (ethosPane && ethosCaption && ethosParagraph) {
+              ethosPane.style.opacity = '0.25';
+              setTimeout(() => {
+                ethosCaption.textContent = item.caption;
+                ethosParagraph.textContent = item.paragraph;
+                ethosPane.style.opacity = '1';
+              }, 140);
+            }
+            playClickChime();
+          });
+        });
+      } catch (e) {}
+
+      /* 6. Module C: Official Brand Film YouTube Player (DZGDPRLPskI + Error 153 Guard + Chapter Seek Sync) */
+      try {
+        const YT_VIDEO_ID = 'DZGDPRLPskI';
+        const FILM_CHAPTERS = [
+          { start: 0, end: 7, title: '00:00 · 바쁜 일상 속에서' },
+          { start: 7, end: 11, title: '00:07 · 마음이 쉬어가는 시간' },
+          { start: 11, end: 17, title: '00:11 · 따뜻한 온기가 스며들어요' },
+          { start: 17, end: 24, title: '00:17 · 한 겹 한 겹, 쌓이는 위로' },
+          { start: 24, end: 34, title: '00:24 · 작은 위로가 되어 드릴게요' },
+          { start: 34, end: 41, title: '00:34 · 당신을 편안하게' }
+        ];
+
+        const ytIframeEl = document.getElementById('ytBrandPlayer');
+        const filmFallbackOverlay = document.getElementById('filmFallbackOverlay');
+        const filmLocalMp4Input = document.getElementById('filmLocalMp4Input');
+        const filmLocalVideoEl = document.getElementById('filmLocalVideoEl');
+        const retryYtEmbedBtn = document.getElementById('retryYtEmbedBtn');
+        const filmDirectYtLink = document.getElementById('filmDirectYtLink');
+        const filmChapterTitle = document.getElementById('filmChapterTitle');
+        const chapterBtns = document.querySelectorAll('.film-chapter-btn');
+
+        let ytPlayer = null;
+        let ytPlayerReady = false;
+        let ytProgressTimer = null;
+        let useLocalFallbackVideo = false;
+
+        const isOpaqueSandbox = (
+          window.origin === 'null' ||
+          window.location.protocol === 'about:' ||
+          window.location.protocol === 'file:'
+        );
+
+        function showFilmFallback() {
+          if (filmFallbackOverlay) filmFallbackOverlay.classList.remove('hidden');
+        }
+
+        function hideFilmFallback() {
+          if (filmFallbackOverlay) filmFallbackOverlay.classList.add('hidden');
+        }
+
+        if (isOpaqueSandbox) {
+          showFilmFallback();
+        }
+
+        if (retryYtEmbedBtn) {
+          retryYtEmbedBtn.addEventListener('click', () => {
+            hideFilmFallback();
+            if (ytIframeEl) {
+              ytIframeEl.src = `https://www.youtube-nocookie.com/embed/${YT_VIDEO_ID}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1`;
+            }
+          });
+        }
+
+        if (filmLocalMp4Input && filmLocalVideoEl) {
+          filmLocalMp4Input.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            useLocalFallbackVideo = true;
+            hideFilmFallback();
+            if (ytIframeEl) ytIframeEl.classList.add('hidden');
+            filmLocalVideoEl.classList.remove('hidden');
+            filmLocalVideoEl.src = URL.createObjectURL(file);
+            filmLocalVideoEl.play().catch(() => {});
+            showToast('로컬 MP4 영상이 연결되었습니다.');
+          });
+
+          filmLocalVideoEl.addEventListener('timeupdate', () => {
+            updateChapterUI(filmLocalVideoEl.currentTime);
+          });
+        }
+
+        function getCurrentChapter(t) {
+          for (let i = 0; i < FILM_CHAPTERS.length; i++) {
+            if (t >= FILM_CHAPTERS[i].start && t < FILM_CHAPTERS[i].end) return FILM_CHAPTERS[i];
+          }
+          return FILM_CHAPTERS[FILM_CHAPTERS.length - 1];
+        }
+
+        function updateChapterUI(currentT) {
+          const ch = getCurrentChapter(currentT);
+          if (filmChapterTitle) filmChapterTitle.textContent = ch.title;
+
+          chapterBtns.forEach((btn) => {
+            const btnT = Number(btn.getAttribute('data-time'));
+            if (Math.abs(btnT - ch.start) < 0.5) {
+              btn.classList.add('border-[#1E1C19]', 'bg-[#F4E6A6]/60');
+            } else {
+              btn.classList.remove('border-[#1E1C19]', 'bg-[#F4E6A6]/60');
+            }
+          });
+        }
+
+        function initYouTubePlayer() {
+          if (!ytIframeEl || !window.YT || !window.YT.Player) return;
+          const playerVars = {
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1
+          };
+          if (window.origin && window.origin !== 'null') {
+            playerVars.origin = window.origin;
+          }
+          ytPlayer = new window.YT.Player('ytBrandPlayer', {
+            playerVars: playerVars,
+            events: {
+              onReady: function () {
+                ytPlayerReady = true;
+              },
+              onError: function (event) {
+                if (event && (event.data === 153 || event.data === 101 || event.data === 150)) {
+                  showFilmFallback();
+                }
+              },
+              onStateChange: function (event) {
+                if (event.data === window.YT.PlayerState.PLAYING) {
+                  hideFilmFallback();
+                  if (typeof stopAmbient === 'function') stopAmbient();
+                  if (typeof stopTreeHoverAudio === 'function') stopTreeHoverAudio();
+                  clearInterval(ytProgressTimer);
+                  ytProgressTimer = setInterval(() => {
+                    if (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+                      updateChapterUI(ytPlayer.getCurrentTime());
+                    }
+                  }, 400);
+                } else {
+                  clearInterval(ytProgressTimer);
+                }
+              }
+            }
+          });
+        }
+
+        window.onYouTubeIframeAPIReady = initYouTubePlayer;
+        if (window.YT && window.YT.Player) {
+          initYouTubePlayer();
+        } else {
+          const ytScript = document.createElement('script');
+          ytScript.src = 'https://www.youtube.com/iframe_api';
+          ytScript.async = true;
+          document.head.appendChild(ytScript);
+        }
+
+        chapterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetT = Number(btn.getAttribute('data-time'));
+            updateChapterUI(targetT);
+            playClickChime();
+
+            if (filmDirectYtLink) {
+              filmDirectYtLink.href = targetT > 0
+                ? `https://youtu.be/${YT_VIDEO_ID}?t=${Math.floor(targetT)}`
+                : `https://youtu.be/${YT_VIDEO_ID}`;
+            }
+
+            if (useLocalFallbackVideo && filmLocalVideoEl) {
+              filmLocalVideoEl.currentTime = targetT;
+              filmLocalVideoEl.play().catch(() => {});
+            } else if (ytPlayer && ytPlayerReady && typeof ytPlayer.seekTo === 'function') {
+              ytPlayer.seekTo(targetT, true);
+              ytPlayer.playVideo();
+            } else if (ytIframeEl && (!filmFallbackOverlay || filmFallbackOverlay.classList.contains('hidden'))) {
+              ytIframeEl.src = `https://www.youtube-nocookie.com/embed/${YT_VIDEO_ID}?start=${Math.floor(targetT)}&autoplay=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1`;
+            }
+          });
+        });
+      } catch (e) {}
+
+      /* 7. Module D: Slow-Rising Mochi Squishy + Multi-Touch + Mobile Shake & Tilt Sensor */
+      try {
+        const squishyCanvas = document.getElementById('regularSquishyCanvas');
+        const motionPermissionBtn = document.getElementById('motionPermissionBtn');
+        const motionStatusDot = document.getElementById('motionStatusDot');
+        const motionStatusText = document.getElementById('motionStatusText');
+        const shakeTestBtn = document.getElementById('shakeTestBtn');
+        const squishyCountLabel = document.getElementById('squishyCountLabel');
+        const squishyToneLabel = document.getElementById('squishyToneLabel');
+        const swatchBtns = document.querySelectorAll('.squishy-swatch');
+
+        const SQUISHY_TONES = {
+          butter: { name: '버터 크림', c0: '#FFFDF8', c1: '#FBF0D4', c2: '#F2DDA8', c3: '#E2C584', blush: '238, 178, 128', dimpleDark: '164, 128, 72', dimpleMid: '204, 168, 108', rim: 'rgba(186, 150, 92, 0.30)' },
+          peach: { name: '피치 모찌', c0: '#FFFBF9', c1: '#FDE4D8', c2: '#F6C8B6', c3: '#E7AD99', blush: '242, 146, 128', dimpleDark: '176, 104, 84', dimpleMid: '214, 144, 122', rim: 'rgba(196, 130, 112, 0.30)' },
+          matcha: { name: '말차 도우', c0: '#F9FCF5', c1: '#E0EDD2', c2: '#C2D8AD', c3: '#A2BF8A', blush: '154, 186, 124', dimpleDark: '92, 122, 74', dimpleMid: '132, 162, 108', rim: 'rgba(114, 144, 94, 0.30)' }
+        };
+
+        let activeToneKey = 'butter';
+        let squeezeCount = 0;
+        let lastSquishAudioTs = 0;
+        let lastShakeVibrateTs = 0;
+
+        swatchBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tone = btn.getAttribute('data-tone');
+            if (!SQUISHY_TONES[tone]) return;
+            activeToneKey = tone;
+            swatchBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            if (squishyToneLabel) squishyToneLabel.textContent = SQUISHY_TONES[tone].name;
+            triggerHaptic(10);
+            playClickChime(659.25);
+          });
+        });
+
+        function incrementSqueezeCounter() {
+          squeezeCount += 1;
+          if (squishyCountLabel) {
+            squishyCountLabel.textContent = `${squeezeCount}번 꾹 누름`;
+            squishyCountLabel.classList.remove('counter-pulse');
+            void squishyCountLabel.offsetWidth;
+            squishyCountLabel.classList.add('counter-pulse');
+          }
+        }
+
+        function playSlowRiseAudio(mode, depthNorm) {
+          if (!audioEnabled) return;
+          const ctx = getCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+          const nowMs = performance.now();
+          if (mode === 'knead' && nowMs - lastSquishAudioTs < 110) return;
+          lastSquishAudioTs = nowMs;
+
+          try {
+            const now = ctx.currentTime;
+            const level = Math.min(1, Math.max(0.25, depthNorm || 0.6));
+            if (mode === 'press' || mode === 'knead') {
+              const osc = ctx.createOscillator();
+              const oscGain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(mode === 'press' ? 145 : 120, now);
+              osc.frequency.exponentialRampToValueAtTime(mode === 'press' ? 62 : 74, now + 0.18);
+              oscGain.gain.setValueAtTime(0.0001, now);
+              oscGain.gain.linearRampToValueAtTime((mode === 'press' ? 0.08 : 0.045) * level, now + 0.025);
+              oscGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+              osc.connect(oscGain);
+              oscGain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 0.22);
+            } else if (mode === 'release') {
+              const dur = 0.28;
+              const bufLen = Math.floor(ctx.sampleRate * dur);
+              const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+              const data = buf.getChannelData(0);
+              let prev = 0;
+              for (let i = 0; i < bufLen; i++) {
+                const env = Math.pow(Math.sin((i / bufLen) * Math.PI), 1.3);
+                prev = prev * 0.65 + (Math.random() * 2 - 1) * 0.35;
+                data[i] = prev * env;
+              }
+              const noise = ctx.createBufferSource();
+              noise.buffer = buf;
+              const bp = ctx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.setValueAtTime(640, now);
+              bp.frequency.linearRampToValueAtTime(860, now + dur);
+              const nGain = ctx.createGain();
+              nGain.gain.setValueAtTime(0.0001, now);
+              nGain.gain.linearRampToValueAtTime(0.05 * level, now + 0.07);
+              nGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+              noise.connect(bp);
+              bp.connect(nGain);
+              nGain.connect(ctx.destination);
+              noise.start(now);
+            }
+          } catch (e) {}
+        }
+
+        if (squishyCanvas) {
+          const sCtx = squishyCanvas.getContext('2d');
+          const NODE_COUNT = 64;
+          const nodes = [];
+          for (let i = 0; i < NODE_COUNT; i++) {
+            nodes.push({ angle: (i / NODE_COUNT) * Math.PI * 2, offset: 0, target: 0 });
+          }
+
+          const dimples = [];
+          const activePointers = new Map();
+          let sw = 400, sh = 420;
+          let posX = 0, posY = 0;
+          let targetPosX = 0, targetPosY = 0;
+          let shakeOffsetX = 0, shakeOffsetY = 0;
+          let tiltOffsetX = 0, tiltOffsetY = 0;
+          let spreadFactor = 0;
+
+          function getRegularRadii(w, h) {
+            const minDim = Math.min(w, h);
+            const base = Math.max(120, Math.min(215, minDim * 0.39, w * 0.40));
+            return { rx: base * 1.07, ry: base * 0.95 };
+          }
+
+          function resizeSquishyCanvas() {
+            const r = squishyCanvas.getBoundingClientRect();
+            sw = r.width || 400;
+            sh = r.height || 420;
+            const d = Math.min(window.devicePixelRatio || 1, 2);
+            squishyCanvas.width = Math.round(sw * d);
+            squishyCanvas.height = Math.round(sh * d);
+            sCtx.setTransform(d, 0, 0, d, 0, 0);
+          }
+          resizeSquishyCanvas();
+          if ('ResizeObserver' in window) new ResizeObserver(resizeSquishyCanvas).observe(squishyCanvas);
+          else window.addEventListener('resize', resizeSquishyCanvas);
+
+          function applyShakeImpulse(ax, ay, az) {
+            const clampedX = Math.max(-52, Math.min(52, ax));
+            const clampedY = Math.max(-46, Math.min(46, ay));
+            const clampedZ = Math.max(-40, Math.min(40, az || 0));
+
+            shakeOffsetX = Math.max(-100, Math.min(100, shakeOffsetX + clampedX * 2.0));
+            shakeOffsetY = Math.max(-75, Math.min(75, shakeOffsetY + clampedY * 1.8));
+
+            const mag = Math.min(50, Math.hypot(clampedX, clampedY, clampedZ * 0.7));
+            const forceAngle = Math.atan2(clampedY, clampedX);
+
+            for (let i = 0; i < NODE_COUNT; i++) {
+              const diff = nodes[i].angle - forceAngle;
+              nodes[i].offset += Math.cos(diff) * mag * 1.05 + Math.cos(diff * 2) * mag * 0.4 + clampedZ * 0.3;
+            }
+
+            const nowMs = performance.now();
+            if (mag > 4.2 && nowMs - lastShakeVibrateTs > 140) {
+              lastShakeVibrateTs = nowMs;
+              triggerHaptic(Math.min(35, Math.round(14 + mag * 0.5)));
+              playSlowRiseAudio('knead', Math.min(1, mag / 20));
+            }
+          }
+
+          squishyCanvas.addEventListener('pointerdown', (e) => {
+            unlockAudioFromGesture();
+            try { squishyCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+            const r = squishyCanvas.getBoundingClientRect();
+            const { rx, ry } = getRegularRadii(r.width || sw, r.height || sh);
+            const cx = (r.width || sw) * 0.5 + posX;
+            const cy = (r.height || sh) * 0.5 + posY;
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            const nx = (px - cx) / rx;
+            const ny = (py - cy) / ry;
+            const normDist = Math.hypot(nx, ny);
+
+            if (normDist < 1.2) {
+              const clamped = Math.min(0.85, normDist);
+              const ang = Math.atan2(ny, nx);
+              const d = {
+                nx: normDist > 0.001 ? Math.cos(ang) * clamped : 0,
+                ny: normDist > 0.001 ? Math.sin(ang) * clamped : 0,
+                depth: 0.25,
+                targetDepth: 0.95,
+                radiusNorm: 0.44,
+                isActive: true
+              };
+              dimples.push(d);
+              if (dimples.length > 8) dimples.shift();
+              activePointers.set(e.pointerId, { dimple: d, lastX: px, lastY: py, lastTs: performance.now() });
+              incrementSqueezeCounter();
+              triggerHaptic(22);
+              playSlowRiseAudio('press', 0.85);
+            }
+          });
+
+          squishyCanvas.addEventListener('pointermove', (e) => {
+            const pInfo = activePointers.get(e.pointerId);
+            if (!pInfo) return;
+            const r = squishyCanvas.getBoundingClientRect();
+            const { rx, ry } = getRegularRadii(r.width || sw, r.height || sh);
+            const cx = (r.width || sw) * 0.5 + posX;
+            const cy = (r.height || sh) * 0.5 + posY;
+            const px = e.clientX - r.left;
+            const py = e.clientY - r.top;
+            const nowMs = performance.now();
+            const dt = Math.max(12, nowMs - pInfo.lastTs);
+            const vx = (px - pInfo.lastX) / dt;
+            const vy = (py - pInfo.lastY) / dt;
+            const speed = Math.hypot(vx, vy);
+
+            if (speed > 1.35) {
+              applyShakeImpulse(vx * 14, vy * 14, 0);
+            }
+
+            const nx = (px - cx) / rx;
+            const ny = (py - cy) / ry;
+            const normDist = Math.hypot(nx, ny);
+            const clamped = Math.min(0.85, normDist);
+            const ang = Math.atan2(ny, nx);
+            pInfo.dimple.nx += ((normDist > 0.001 ? Math.cos(ang) * clamped : 0) - pInfo.dimple.nx) * 0.35;
+            pInfo.dimple.ny += ((normDist > 0.001 ? Math.sin(ang) * clamped : 0) - pInfo.dimple.ny) * 0.35;
+            pInfo.dimple.targetDepth = Math.min(1.22, pInfo.dimple.targetDepth + 0.02);
+
+            targetPosX = Math.max(-22, Math.min(22, pInfo.dimple.nx * 15));
+            targetPosY = Math.max(-18, Math.min(18, pInfo.dimple.ny * 13));
+
+            pInfo.lastX = px;
+            pInfo.lastY = py;
+            pInfo.lastTs = nowMs;
+          });
+
+          function releasePointer(e) {
+            const pInfo = activePointers.get(e.pointerId);
+            if (!pInfo) return;
+            pInfo.dimple.isActive = false;
+            playSlowRiseAudio('release', Math.min(1, pInfo.dimple.depth));
+            activePointers.delete(e.pointerId);
+            if (activePointers.size === 0) {
+              targetPosX = 0;
+              targetPosY = 0;
+            }
+            triggerHaptic(12);
+          }
+
+          squishyCanvas.addEventListener('pointerup', releasePointer);
+          squishyCanvas.addEventListener('pointercancel', releasePointer);
+
+          // Mobile DeviceMotion & DeviceOrientation
+          let motionBound = false;
+          let motionLive = false;
+          let prevAx = null, prevAy = null, prevAz = null;
+          let lastGamma = null, lastBeta = null;
+
+          function setMotionBadge(state, detailText) {
+            if (!motionStatusDot || !motionStatusText) return;
+            if (state === 'live') {
+              motionStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-[#48634B]';
+              motionStatusText.textContent = detailText || '센서 연동됨';
+            } else if (state === 'ready') {
+              motionStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-[#9A783E]';
+              motionStatusText.textContent = '센서 신호 대기중...';
+            } else if (state === 'blocked') {
+              motionStatusDot.className = 'w-1.5 h-1.5 rounded-full bg-[#B45348]';
+              motionStatusText.textContent = 'HTTPS/브라우저 확인';
+            }
+          }
+
+          function bindDeviceMotion() {
+            if (motionBound) return;
+            motionBound = true;
+            setMotionBadge('ready');
+
+            window.addEventListener('devicemotion', (e) => {
+              const acc = e.acceleration;
+              const accG = e.accelerationIncludingGravity;
+
+              if (acc && (acc.x !== null || acc.y !== null)) {
+                const lx = acc.x || 0;
+                const ly = -(acc.y || 0);
+                const lz = acc.z || 0;
+                if (!motionLive && (Math.abs(lx) > 0.01 || Math.abs(ly) > 0.01)) {
+                  motionLive = true;
+                  setMotionBadge('live');
+                }
+                const mag = Math.hypot(lx, ly, lz);
+                if (mag > 0.9) {
+                  applyShakeImpulse(lx * 5.0, ly * 5.0, lz * 3.0);
+                  return;
+                }
+              }
+
+              if (accG && (accG.x !== null || accG.y !== null)) {
+                const gx = accG.x || 0;
+                const gy = accG.y || 0;
+                const gz = accG.z || 0;
+
+                if (!motionLive && (Math.abs(gx) > 0.01 || Math.abs(gy) > 0.01)) {
+                  motionLive = true;
+                  setMotionBadge('live');
+                }
+
+                if (prevAx !== null) {
+                  const dx = gx - prevAx;
+                  const dy = -(gy - prevAy);
+                  const dz = gz - prevAz;
+                  if (Math.hypot(dx, dy, dz) > 1.4) {
+                    applyShakeImpulse(dx * 4.5, dy * 4.5, dz * 2.5);
+                  }
+                }
+                prevAx = gx;
+                prevAy = gy;
+                prevAz = gz;
+              }
+            }, true);
+
+            window.addEventListener('deviceorientation', (e) => {
+              if (typeof e.gamma !== 'number' || typeof e.beta !== 'number') return;
+              if (!motionLive) {
+                motionLive = true;
+                setMotionBadge('live');
+              }
+
+              const targetTiltX = Math.max(-28, Math.min(28, (e.gamma / 40) * 24));
+              const targetTiltY = Math.max(-22, Math.min(22, ((e.beta - 45) / 40) * 18));
+              tiltOffsetX += (targetTiltX - tiltOffsetX) * 0.18;
+              tiltOffsetY += (targetTiltY - tiltOffsetY) * 0.18;
+
+              if (lastGamma !== null && lastBeta !== null) {
+                const dG = e.gamma - lastGamma;
+                const dB = e.beta - lastBeta;
+                if (Math.abs(dG) < 90 && Math.abs(dB) < 90 && Math.hypot(dG, dB) > 8) {
+                  applyShakeImpulse(dG * 1.4, dB * 1.2, 0);
+                }
+              }
+              lastGamma = e.gamma;
+              lastBeta = e.beta;
+            }, true);
+
+            setTimeout(() => {
+              if (!motionLive) {
+                setMotionBadge('blocked');
+              }
+            }, 1500);
+          }
+
+          function requestMobileSensors(fromButton) {
+            unlockAudioFromGesture();
+
+            if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+              setMotionBadge('blocked');
+              if (fromButton) {
+                showToast('모바일 센서는 HTTPS 주소에서만 작동합니다. 옆의 흔들기 버튼이나 스와이프를 이용해 보세요.');
+              }
+              return;
+            }
+
+            const needsMotionPerm = typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function';
+            const needsOrientPerm = typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function';
+
+            if (needsMotionPerm || needsOrientPerm) {
+              const promises = [];
+              if (needsMotionPerm) promises.push(DeviceMotionEvent.requestPermission());
+              if (needsOrientPerm) promises.push(DeviceOrientationEvent.requestPermission().catch(() => 'denied'));
+
+              Promise.all(promises).then((results) => {
+                if (results.includes('granted')) {
+                  bindDeviceMotion();
+                  if (fromButton) showToast('모바일 흔들기 센서가 켜졌습니다. 폰을 흔들어 보세요!');
+                } else if (fromButton) {
+                  showToast('모션 센서 권한이 거부되었습니다. 브라우저 설정을 확인해 주세요.');
+                }
+              }).catch(() => {
+                bindDeviceMotion();
+                if (fromButton) showToast('센서 연결을 시도했습니다. 폰을 흔들어 보세요.');
+              });
+            } else if (typeof DeviceMotionEvent !== 'undefined' || typeof DeviceOrientationEvent !== 'undefined') {
+              bindDeviceMotion();
+              if (fromButton) {
+                showToast(motionLive ? '흔들기 센서가 정상 작동 중입니다!' : '센서 연결을 시도했습니다. 반응이 없다면 HTTPS 환경인지 확인해 주세요.');
+              }
+            } else if (fromButton) {
+              showToast('이 기기에서는 모션 센서를 지원하지 않습니다. 흔들기 버튼이나 스와이프를 이용해 보세요.');
+            }
+          }
+
+          if (motionPermissionBtn) {
+            motionPermissionBtn.addEventListener('click', () => requestMobileSensors(true));
+          }
+
+          if (
+            (window.isSecureContext || location.hostname === 'localhost') &&
+            typeof DeviceMotionEvent !== 'undefined' &&
+            typeof DeviceMotionEvent.requestPermission !== 'function'
+          ) {
+            bindDeviceMotion();
+          }
+
+          let shakeBurstTimers = [];
+          if (shakeTestBtn) {
+            shakeTestBtn.addEventListener('click', () => {
+              unlockAudioFromGesture();
+              shakeBurstTimers.forEach((id) => clearTimeout(id));
+              shakeBurstTimers = [];
+
+              const startDir = Math.random() > 0.5 ? 1 : -1;
+              const sequence = [
+                { delay: 0, ax: startDir * 38, ay: -18 },
+                { delay: 85, ax: -startDir * 44, ay: 22 },
+                { delay: 175, ax: startDir * 36, ay: -15 },
+                { delay: 265, ax: -startDir * 24, ay: 12 }
+              ];
+
+              triggerHaptic([28, 40, 32, 40, 24]);
+              sequence.forEach((step) => {
+                shakeBurstTimers.push(setTimeout(() => applyShakeImpulse(step.ax, step.ay), step.delay));
+              });
+            });
+          }
+
+          function updateContourTargets(origRx) {
+            for (let i = 0; i < NODE_COUNT; i++) {
+              nodes[i].target = 0;
+            }
+            for (let dIdx = 0; dIdx < dimples.length; dIdx++) {
+              const d = dimples[dIdx];
+              const distNorm = Math.hypot(d.nx, d.ny);
+              const pressAngle = Math.atan2(d.ny, d.nx);
+              const edgeFactor = Math.min(1, distNorm * 1.15);
+              const centerFactor = 1 - edgeFactor;
+              const strength = d.depth;
+
+              for (let i = 0; i < NODE_COUNT; i++) {
+                let diff = nodes[i].angle - pressAngle;
+                while (diff > Math.PI) diff -= Math.PI * 2;
+                while (diff < -Math.PI) diff += Math.PI * 2;
+
+                const localIndent = Math.exp(-(diff * diff) / 0.54) * edgeFactor;
+                const sideBulge = Math.exp(-((Math.abs(diff) - 1.15) ** 2) / 0.58) * edgeFactor * 0.56;
+                const oppositeBulge = Math.exp(-((Math.abs(diff) - Math.PI) ** 2) / 1.45) * edgeFactor * 0.48;
+                const centerSpread = centerFactor * 0.44;
+
+                nodes[i].target +=
+                  (-localIndent * (origRx * 0.34) +
+                  sideBulge * (origRx * 0.14) +
+                  oppositeBulge * (origRx * 0.13) +
+                  centerSpread * (origRx * 0.14)) * strength;
+              }
+            }
+          }
+
+          function buildMochiPath(ctx, pts) {
+            ctx.beginPath();
+            for (let i = 0; i < pts.length; i++) {
+              const curr = pts[i];
+              const next = pts[(i + 1) % pts.length];
+              const midX = (curr.x + next.x) * 0.5;
+              const midY = (curr.y + next.y) * 0.5;
+              if (i === 0) {
+                const prev = pts[pts.length - 1];
+                ctx.moveTo((prev.x + curr.x) * 0.5, (prev.y + curr.y) * 0.5);
+              }
+              ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+            }
+            ctx.closePath();
+          }
+
+          function animateSquishy() {
+            const w = sw;
+            const h = sh;
+            if (w > 0 && h > 0) {
+              sCtx.clearRect(0, 0, w, h);
+
+              const { rx: origRx, ry: origRy } = getRegularRadii(w, h);
+              const isPressing = activePointers.size > 0;
+
+              let totalCompression = 0;
+              for (let i = dimples.length - 1; i >= 0; i--) {
+                const d = dimples[i];
+                if (d.isActive) {
+                  d.depth += (d.targetDepth - d.depth) * 0.22;
+                } else {
+                  d.depth *= 0.962;
+                  if (d.depth < 0.008) {
+                    dimples.splice(i, 1);
+                    continue;
+                  }
+                }
+                totalCompression += d.depth;
+              }
+
+              updateContourTargets(origRx);
+
+              const followRate = isPressing ? 0.20 : 0.048;
+              for (let i = 0; i < NODE_COUNT; i++) {
+                const prev = nodes[(i - 1 + NODE_COUNT) % NODE_COUNT].offset;
+                const next = nodes[(i + 1) % NODE_COUNT].offset;
+                const blendedTarget = nodes[i].target * 0.72 + ((prev + next) * 0.5) * 0.28;
+                nodes[i].offset += (blendedTarget - nodes[i].offset) * followRate;
+                if (!isPressing && Math.abs(nodes[i].offset) < 0.02) {
+                  nodes[i].offset = 0;
+                }
+              }
+
+              shakeOffsetX *= 0.87;
+              shakeOffsetY *= 0.87;
+              if (Math.abs(shakeOffsetX) < 0.05) shakeOffsetX = 0;
+              if (Math.abs(shakeOffsetY) < 0.05) shakeOffsetY = 0;
+
+              const desiredX = targetPosX + shakeOffsetX + tiltOffsetX;
+              const desiredY = targetPosY + shakeOffsetY + tiltOffsetY;
+              const isShaking = Math.hypot(shakeOffsetX, shakeOffsetY) > 1.5;
+              const posRate = isShaking ? 0.36 : (isPressing ? 0.18 : 0.06);
+              posX += (desiredX - posX) * posRate;
+              posY += (desiredY - posY) * posRate;
+
+              const targetSpread = Math.min(1.45, totalCompression * 0.72);
+              spreadFactor += (targetSpread - spreadFactor) * (isPressing ? 0.17 : 0.042);
+
+              const baseRx = origRx + spreadFactor * 18;
+              const baseRy = origRy + spreadFactor * 14;
+              const cx = w * 0.5 + posX;
+              const cy = h * 0.5 + posY;
+              const tone = SQUISHY_TONES[activeToneKey] || SQUISHY_TONES.butter;
+
+              // Ambient studio shadow
+              sCtx.beginPath();
+              sCtx.ellipse(cx, cy + baseRy * 0.94, baseRx * (0.88 + spreadFactor * 0.04), baseRy * 0.19, 0, 0, Math.PI * 2);
+              sCtx.fillStyle = `rgba(42, 35, 28, ${0.13 + Math.min(0.06, spreadFactor * 0.04)})`;
+              sCtx.fill();
+
+              const pts = [];
+              for (let i = 0; i < NODE_COUNT; i++) {
+                const n = nodes[i];
+                const rx = baseRx + n.offset;
+                const ry = baseRy + n.offset * 0.96;
+                pts.push({
+                  x: cx + Math.cos(n.angle) * rx,
+                  y: cy + Math.sin(n.angle) * ry
+                });
+              }
+
+              // Plush Mochi Body Gradient
+              buildMochiPath(sCtx, pts);
+              const bodyGrad = sCtx.createRadialGradient(
+                cx - baseRx * 0.28, cy - baseRy * 0.32, baseRx * 0.08,
+                cx, cy + baseRy * 0.12, baseRx * 1.18
+              );
+              bodyGrad.addColorStop(0, tone.c0);
+              bodyGrad.addColorStop(0.38, tone.c1);
+              bodyGrad.addColorStop(0.78, tone.c2);
+              bodyGrad.addColorStop(1, tone.c3);
+              sCtx.fillStyle = bodyGrad;
+              sCtx.fill();
+
+              sCtx.save();
+              buildMochiPath(sCtx, pts);
+              sCtx.clip();
+
+              // Warm cheek blush
+              const blushL = sCtx.createRadialGradient(cx - baseRx * 0.36, cy + baseRy * 0.1, 4, cx - baseRx * 0.36, cy + baseRy * 0.1, baseRx * 0.36);
+              blushL.addColorStop(0, `rgba(${tone.blush}, 0.26)`);
+              blushL.addColorStop(1, `rgba(${tone.blush}, 0)`);
+              sCtx.fillStyle = blushL;
+              sCtx.fillRect(0, 0, w, h);
+
+              const blushR = sCtx.createRadialGradient(cx + baseRx * 0.36, cy + baseRy * 0.1, 4, cx + baseRx * 0.36, cy + baseRy * 0.1, baseRx * 0.36);
+              blushR.addColorStop(0, `rgba(${tone.blush}, 0.26)`);
+              blushR.addColorStop(1, `rgba(${tone.blush}, 0)`);
+              sCtx.fillStyle = blushR;
+              sCtx.fillRect(0, 0, w, h);
+
+              // Active & slowly rising 3D finger dimples
+              for (let i = 0; i < dimples.length; i++) {
+                const d = dimples[i];
+                const dx = cx + d.nx * baseRx;
+                const dy = cy + d.ny * baseRy;
+                const dimpleR = baseRx * d.radiusNorm;
+
+                const subGlow = sCtx.createRadialGradient(dx, dy, dimpleR * 0.18, dx, dy, dimpleR * 1.45);
+                subGlow.addColorStop(0, `rgba(${tone.blush}, ${0.34 * Math.min(1, d.depth)})`);
+                subGlow.addColorStop(1, `rgba(${tone.blush}, 0)`);
+                sCtx.fillStyle = subGlow;
+                sCtx.beginPath();
+                sCtx.arc(dx, dy, dimpleR * 1.45, 0, Math.PI * 2);
+                sCtx.fill();
+
+                const pocketGrad = sCtx.createRadialGradient(dx - dimpleR * 0.14, dy - dimpleR * 0.14, dimpleR * 0.05, dx, dy, dimpleR);
+                const visDepth = Math.min(1.15, d.depth);
+                pocketGrad.addColorStop(0, `rgba(${tone.dimpleDark}, ${0.52 * visDepth})`);
+                pocketGrad.addColorStop(0.50, `rgba(${tone.dimpleMid}, ${0.28 * visDepth})`);
+                pocketGrad.addColorStop(0.84, `rgba(255, 252, 246, ${0.38 * visDepth})`);
+                pocketGrad.addColorStop(1, 'rgba(255, 252, 246, 0)');
+                sCtx.fillStyle = pocketGrad;
+                sCtx.beginPath();
+                sCtx.arc(dx, dy, dimpleR, 0, Math.PI * 2);
+                sCtx.fill();
+              }
+
+              // Soft matte-silicone top sheen
+              const sheenX = cx - baseRx * 0.28 - posX * 0.18;
+              const sheenY = cy - baseRy * 0.38 - posY * 0.18;
+              const sheen = sCtx.createRadialGradient(sheenX, sheenY, baseRx * 0.04, sheenX + baseRx * 0.06, sheenY + baseRy * 0.06, baseRx * 0.58);
+              sheen.addColorStop(0, 'rgba(255, 255, 255, 0.64)');
+              sheen.addColorStop(0.55, 'rgba(255, 255, 255, 0.15)');
+              sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+              sCtx.fillStyle = sheen;
+              sCtx.fillRect(0, 0, w, h);
+
+              sCtx.restore();
+
+              buildMochiPath(sCtx, pts);
+              sCtx.lineWidth = 1.2;
+              sCtx.strokeStyle = tone.rim;
+              sCtx.stroke();
+            }
+            requestAnimationFrame(animateSquishy);
+          }
+          requestAnimationFrame(animateSquishy);
+        }
+      } catch (e) {}
+
+      /* 8. Module E: 6-Mode ASMR Soundscapes & Global Audio Toggle */
+      let stopAmbient = function () {};
+      try {
+        let activeAmbientType = null;
+        let ambientMasterGain = null;
+        let ambientStopFn = null;
+
+        function connectWithPan(ctx, sourceNode, destination, panVal) {
+          try {
+            if (typeof ctx.createStereoPanner === 'function') {
+              const panner = ctx.createStereoPanner();
+              panner.pan.setValueAtTime(Math.max(-1, Math.min(1, panVal || 0)), ctx.currentTime);
+              sourceNode.connect(panner);
+              panner.connect(destination);
+              return panner;
+            }
+          } catch (e) {}
+          sourceNode.connect(destination);
+          return null;
+        }
+
+        stopAmbient = function () {
+          if (ambientStopFn) {
+            try { ambientStopFn(); } catch (e) {}
+            ambientStopFn = null;
+          }
+          activeAmbientType = null;
+          document.querySelectorAll('.ambient-row').forEach((row) => {
+            row.classList.remove('bg-[#F3EFE7]');
+            const st = row.querySelector('.ambient-status');
+            if (st) st.textContent = 'Listen';
+          });
+        };
+
+        startDistinctAmbient = function (type) {
+          unlockAudioFromGesture();
+          const ctx = getCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+          stopAmbient();
+          if (!audioEnabled) {
+            audioEnabled = true;
+            updateAudioToggleUI();
+          }
+
+          const volSlider = document.getElementById('ambientVol');
+          const userVol = volSlider ? Number(volSlider.value) : 0.6;
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, ctx.currentTime);
+          master.gain.linearRampToValueAtTime(userVol * 0.45, ctx.currentTime + 0.75);
+          master.connect(ctx.destination);
+          ambientMasterGain = master;
+
+          let isAlive = true;
+          const intervals = [];
+          const timeouts = [];
+          const nodesToStop = [];
+
+          const len = ctx.sampleRate * 4;
+          const pinkBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const pData = pinkBuf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            b3 = 0.850 * b3 + w * 0.065;
+            pData[i] = (b0 + b1 + b2 + b3) * 0.48;
+          }
+
+          const whiteBuf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+          const wData = whiteBuf.getChannelData(0);
+          for (let i = 0; i < wData.length; i++) {
+            wData[i] = Math.random() * 2 - 1;
+          }
+
+          if (type === 'breeze') {
+            const src = ctx.createBufferSource();
+            src.buffer = pinkBuf;
+            src.loop = true;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(380, ctx.currentTime);
+            bp.Q.setValueAtTime(0.85, ctx.currentTime);
+            const windGain = ctx.createGain();
+            windGain.gain.setValueAtTime(0.55, ctx.currentTime);
+            src.connect(bp);
+            bp.connect(windGain);
+            windGain.connect(master);
+            src.start();
+            nodesToStop.push(src);
+
+            intervals.push(setInterval(() => {
+              if (!isAlive || ctx.state !== 'running') return;
+              const now = ctx.currentTime;
+              bp.frequency.setTargetAtTime(280 + Math.random() * 300, now, 0.9);
+            }, 1800));
+
+            intervals.push(setInterval(() => {
+              if (!isAlive || ctx.state !== 'running') return;
+              const now = ctx.currentTime;
+              const notes = [659.25, 783.99, 987.77, 1174.66, 1318.51];
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(notes[Math.floor(Math.random() * notes.length)], now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.14, now + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+              osc.connect(g);
+              connectWithPan(ctx, g, master, (Math.random() - 0.5) * 0.7);
+              osc.start(now);
+              osc.stop(now + 2.4);
+            }, 2200));
+
+          } else if (type === 'hearth') {
+            const rumbleSrc = ctx.createBufferSource();
+            rumbleSrc.buffer = pinkBuf;
+            rumbleSrc.loop = true;
+            const rumbleLp = ctx.createBiquadFilter();
+            rumbleLp.type = 'lowpass';
+            rumbleLp.frequency.setValueAtTime(165, ctx.currentTime);
+            const rumbleGain = ctx.createGain();
+            rumbleGain.gain.setValueAtTime(0.85, ctx.currentTime);
+            rumbleSrc.connect(rumbleLp);
+            rumbleLp.connect(rumbleGain);
+            rumbleGain.connect(master);
+            rumbleSrc.start();
+            nodesToStop.push(rumbleSrc);
+
+            const draftSrc = ctx.createBufferSource();
+            draftSrc.buffer = pinkBuf;
+            draftSrc.loop = true;
+            const draftBp = ctx.createBiquadFilter();
+            draftBp.type = 'bandpass';
+            draftBp.frequency.setValueAtTime(460, ctx.currentTime);
+            draftBp.Q.setValueAtTime(0.7, ctx.currentTime);
+            const draftGain = ctx.createGain();
+            draftGain.gain.setValueAtTime(0.28, ctx.currentTime);
+            draftSrc.connect(draftBp);
+            draftBp.connect(draftGain);
+            draftGain.connect(master);
+            draftSrc.start();
+            nodesToStop.push(draftSrc);
+
+            intervals.push(setInterval(() => {
+              if (!isAlive || ctx.state !== 'running') return;
+              const now = ctx.currentTime;
+              rumbleLp.frequency.setTargetAtTime(115 + Math.random() * 115, now, 0.45);
+              rumbleGain.gain.setTargetAtTime(0.68 + Math.random() * 0.34, now, 0.4);
+              draftBp.frequency.setTargetAtTime(340 + Math.random() * 280, now, 0.35);
+              draftGain.gain.setTargetAtTime(0.18 + Math.random() * 0.24, now, 0.35);
+            }, 520));
+
+            const sizzleSrc = ctx.createBufferSource();
+            sizzleSrc.buffer = whiteBuf;
+            sizzleSrc.loop = true;
+            const sizzleBp = ctx.createBiquadFilter();
+            sizzleBp.type = 'bandpass';
+            sizzleBp.frequency.setValueAtTime(4800, ctx.currentTime);
+            sizzleBp.Q.setValueAtTime(0.9, ctx.currentTime);
+            const sizzleGain = ctx.createGain();
+            sizzleGain.gain.setValueAtTime(0.032, ctx.currentTime);
+            sizzleSrc.connect(sizzleBp);
+            sizzleBp.connect(sizzleGain);
+            sizzleGain.connect(master);
+            sizzleSrc.start();
+            nodesToStop.push(sizzleSrc);
+
+            function fireWoodSnap(delaySec, panPos, intensity) {
+              if (!isAlive || ctx.state !== 'running') return;
+              const startAt = ctx.currentTime + (delaySec || 0);
+              const dur = 0.011 + Math.random() * 0.017;
+              const bufLen = Math.max(32, Math.floor(ctx.sampleRate * dur));
+              const snapBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+              const sData = snapBuf.getChannelData(0);
+              const decay = Math.max(10, ctx.sampleRate * (0.002 + Math.random() * 0.0035));
+              for (let i = 0; i < bufLen; i++) {
+                sData[i] = (Math.random() * 2 - 1) * Math.exp(-i / decay);
+              }
+              const src = ctx.createBufferSource();
+              src.buffer = snapBuf;
+              const bp = ctx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.setValueAtTime(1600 + Math.random() * 2600, startAt);
+              bp.Q.setValueAtTime(1.1 + Math.random() * 1.4, startAt);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime((0.28 + Math.random() * 0.42) * (intensity || 1), startAt);
+              src.connect(bp);
+              bp.connect(g);
+              connectWithPan(ctx, g, master, panPos);
+              src.start(startAt);
+            }
+
+            function fireDeepWoodPop(panPos) {
+              if (!isAlive || ctx.state !== 'running') return;
+              const now = ctx.currentTime;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const baseF = 380 + Math.random() * 400;
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(baseF, now);
+              osc.frequency.exponentialRampToValueAtTime(baseF * 0.42, now + 0.048);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.24 + Math.random() * 0.16, now + 0.004);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.052);
+              osc.connect(g);
+              connectWithPan(ctx, g, master, panPos);
+              osc.start(now);
+              osc.stop(now + 0.06);
+              fireWoodSnap(0.002, panPos, 1.1);
+            }
+
+            function scheduleCampfireEvent() {
+              if (!isAlive) return;
+              if (ctx.state === 'running') {
+                const pan = (Math.random() - 0.5) * 1.3;
+                const roll = Math.random();
+                if (roll < 0.55) {
+                  fireWoodSnap(0, pan, 0.85);
+                } else if (roll < 0.84) {
+                  const count = Math.random() < 0.6 ? 2 : 3;
+                  let offset = 0;
+                  for (let k = 0; k < count; k++) {
+                    fireWoodSnap(offset, pan + (Math.random() - 0.5) * 0.18, 0.72 + Math.random() * 0.35);
+                    offset += 0.025 + Math.random() * 0.05;
+                  }
+                } else {
+                  fireDeepWoodPop(pan);
+                }
+              }
+              const nextDelay = 95 + Math.random() * 460;
+              timeouts.push(setTimeout(scheduleCampfireEvent, nextDelay));
+            }
+            scheduleCampfireEvent();
+
+          } else if (type === 'rain') {
+            const src = ctx.createBufferSource();
+            src.buffer = whiteBuf;
+            src.loop = true;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(1150, ctx.currentTime);
+            bp.Q.setValueAtTime(0.45, ctx.currentTime);
+            const gRain = ctx.createGain();
+            gRain.gain.setValueAtTime(0.28, ctx.currentTime);
+            src.connect(bp);
+            bp.connect(gRain);
+            gRain.connect(master);
+            src.start();
+            nodesToStop.push(src);
+
+            intervals.push(setInterval(() => {
+              if (!isAlive || ctx.state !== 'running' || Math.random() > 0.62) return;
+              const now = ctx.currentTime;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              const f = 740 + Math.random() * 540;
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, now);
+              osc.frequency.exponentialRampToValueAtTime(f * 1.48, now + 0.08);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.085, now + 0.01);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+              osc.connect(g);
+              connectWithPan(ctx, g, master, (Math.random() - 0.5) * 1.1);
+              osc.start(now);
+              osc.stop(now + 0.15);
+            }, 310));
+
+          } else if (type === 'bakery') {
+            const ovenSrc = ctx.createBufferSource();
+            ovenSrc.buffer = pinkBuf;
+            ovenSrc.loop = true;
+            const ovenLp = ctx.createBiquadFilter();
+            ovenLp.type = 'lowpass';
+            ovenLp.frequency.setValueAtTime(195, ctx.currentTime);
+            const ovenGain = ctx.createGain();
+            ovenGain.gain.setValueAtTime(0.55, ctx.currentTime);
+            ovenSrc.connect(ovenLp);
+            ovenLp.connect(ovenGain);
+            ovenGain.connect(master);
+            ovenSrc.start();
+            nodesToStop.push(ovenSrc);
+
+            const humOsc = ctx.createOscillator();
+            const humGain = ctx.createGain();
+            humOsc.type = 'sine';
+            humOsc.frequency.setValueAtTime(108, ctx.currentTime);
+            humGain.gain.setValueAtTime(0.025, ctx.currentTime);
+            humOsc.connect(humGain);
+            humGain.connect(master);
+            humOsc.start();
+            nodesToStop.push(humOsc);
+
+            function scheduleCrustCrackle() {
+              if (!isAlive) return;
+              if (ctx.state === 'running') {
+                const now = ctx.currentTime;
+                const dur = 0.009 + Math.random() * 0.012;
+                const bufLen = Math.max(24, Math.floor(ctx.sampleRate * dur));
+                const cBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+                const cData = cBuf.getChannelData(0);
+                for (let i = 0; i < bufLen; i++) {
+                  cData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.0022));
+                }
+                const cSrc = ctx.createBufferSource();
+                cSrc.buffer = cBuf;
+                const bp = ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.setValueAtTime(2800 + Math.random() * 3400, now);
+                bp.Q.setValueAtTime(1.8, now);
+                const g = ctx.createGain();
+                g.gain.setValueAtTime(0.14 + Math.random() * 0.22, now);
+                cSrc.connect(bp);
+                bp.connect(g);
+                connectWithPan(ctx, g, master, (Math.random() - 0.5) * 1.1);
+                cSrc.start(now);
+              }
+              timeouts.push(setTimeout(scheduleCrustCrackle, 140 + Math.random() * 620));
+            }
+            scheduleCrustCrackle();
+
+          } else if (type === 'forest') {
+            const airSrc = ctx.createBufferSource();
+            airSrc.buffer = pinkBuf;
+            airSrc.loop = true;
+            const airBp = ctx.createBiquadFilter();
+            airBp.type = 'bandpass';
+            airBp.frequency.setValueAtTime(280, ctx.currentTime);
+            airBp.Q.setValueAtTime(0.6, ctx.currentTime);
+            const airGain = ctx.createGain();
+            airGain.gain.setValueAtTime(0.32, ctx.currentTime);
+            airSrc.connect(airBp);
+            airBp.connect(airGain);
+            airGain.connect(master);
+            airSrc.start();
+            nodesToStop.push(airSrc);
+
+            function triggerCricketChirp() {
+              if (!isAlive) return;
+              if (ctx.state === 'running') {
+                const now = ctx.currentTime;
+                const pan = (Math.random() - 0.5) * 1.3;
+                const carrierFreq = 4150 + Math.random() * 450;
+                const pulses = 3 + Math.floor(Math.random() * 2);
+                for (let p = 0; p < pulses; p++) {
+                  const t0 = now + p * 0.055;
+                  const osc = ctx.createOscillator();
+                  const g = ctx.createGain();
+                  osc.type = 'sine';
+                  osc.frequency.setValueAtTime(carrierFreq, t0);
+                  g.gain.setValueAtTime(0.0001, t0);
+                  g.gain.linearRampToValueAtTime(0.042 + Math.random() * 0.025, t0 + 0.008);
+                  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.038);
+                  osc.connect(g);
+                  connectWithPan(ctx, g, master, pan);
+                  osc.start(t0);
+                  osc.stop(t0 + 0.045);
+                }
+              }
+              timeouts.push(setTimeout(triggerCricketChirp, 650 + Math.random() * 1450));
+            }
+            triggerCricketChirp();
+
+          } else if (type === 'stream') {
+            const brookBase = ctx.createBufferSource();
+            brookBase.buffer = pinkBuf;
+            brookBase.loop = true;
+            const baseBp = ctx.createBiquadFilter();
+            baseBp.type = 'bandpass';
+            baseBp.frequency.setValueAtTime(520, ctx.currentTime);
+            baseBp.Q.setValueAtTime(0.55, ctx.currentTime);
+            const baseGain = ctx.createGain();
+            baseGain.gain.setValueAtTime(0.52, ctx.currentTime);
+            brookBase.connect(baseBp);
+            baseBp.connect(baseGain);
+            baseGain.connect(master);
+            brookBase.start();
+            nodesToStop.push(brookBase);
+
+            const rippleSrc = ctx.createBufferSource();
+            rippleSrc.buffer = whiteBuf;
+            rippleSrc.loop = true;
+            const rippleBp = ctx.createBiquadFilter();
+            rippleBp.type = 'bandpass';
+            rippleBp.frequency.setValueAtTime(1450, ctx.currentTime);
+            rippleBp.Q.setValueAtTime(1.4, ctx.currentTime);
+            const rippleGain = ctx.createGain();
+            rippleGain.gain.setValueAtTime(0.11, ctx.currentTime);
+            rippleSrc.connect(rippleBp);
+            rippleBp.connect(rippleGain);
+            rippleGain.connect(master);
+            rippleSrc.start();
+            nodesToStop.push(rippleSrc);
+
+            intervals.push(setInterval(() => {
+              if (!isAlive || ctx.state !== 'running') return;
+              const now = ctx.currentTime;
+              baseBp.frequency.setTargetAtTime(420 + Math.random() * 340, now, 0.35);
+              rippleBp.frequency.setTargetAtTime(1100 + Math.random() * 900, now, 0.28);
+              if (Math.random() < 0.65) {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                const f = 360 + Math.random() * 380;
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now);
+                osc.frequency.exponentialRampToValueAtTime(f * 1.55, now + 0.065);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.linearRampToValueAtTime(0.045, now + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+                osc.connect(g);
+                connectWithPan(ctx, g, master, (Math.random() - 0.5) * 1.2);
+                osc.start(now);
+                osc.stop(now + 0.09);
+              }
+            }, 260));
+          }
+
+          activeAmbientType = type;
+          document.querySelectorAll('.ambient-row').forEach((row) => {
+            const isMatch = row.getAttribute('data-ambient') === type;
+            row.classList.toggle('bg-[#F3EFE7]', isMatch);
+            const st = row.querySelector('.ambient-status');
+            if (st) st.textContent = isMatch ? 'Playing' : 'Listen';
+          });
+
+          ambientStopFn = () => {
+            isAlive = false;
+            intervals.forEach((id) => clearInterval(id));
+            timeouts.forEach((id) => clearTimeout(id));
+            try {
+              const now = ctx.currentTime;
+              master.gain.cancelScheduledValues(now);
+              master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+              master.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+            } catch (e) {}
+            setTimeout(() => nodesToStop.forEach((n) => { try { n.stop(); } catch (e) {} }), 450);
+            ambientMasterGain = null;
+          };
+        };
+
+        document.querySelectorAll('.ambient-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            const type = row.getAttribute('data-ambient');
+            if (activeAmbientType === type) { stopAmbient(); playClickChime(); }
+            else startDistinctAmbient(type);
+          });
+        });
+
+        const ambientVolSlider = document.getElementById('ambientVol');
+        const ambientVolVal = document.getElementById('ambientVolVal');
+        if (ambientVolSlider) {
+          ambientVolSlider.addEventListener('input', (e) => {
+            const v = Number(e.target.value);
+            if (ambientVolVal) ambientVolVal.textContent = `${Math.round(v * 100)}%`;
+            if (ambientMasterGain && audioCtx) ambientMasterGain.gain.setTargetAtTime(v * 0.45, audioCtx.currentTime, 0.1);
+          });
+        }
+
+        const audioToggleBtn = document.getElementById('audioToggleBtn');
+        const audioIndicator = document.getElementById('audioIndicator');
+        const audioLabel = document.getElementById('audioLabel');
+
+        function updateAudioToggleUI() {
+          if (!audioToggleBtn || !audioIndicator || !audioLabel) return;
+          audioToggleBtn.setAttribute('aria-pressed', String(audioEnabled));
+          audioIndicator.className = `w-1.5 h-1.5 rounded-full ${audioEnabled ? 'bg-[#48634B]' : 'bg-[#8E887E]'}`;
+          audioLabel.textContent = audioEnabled ? 'Sound On' : 'Sound Off';
+        }
+
+        if (audioToggleBtn) {
+          audioToggleBtn.addEventListener('click', () => {
+            audioEnabled = !audioEnabled;
+            updateAudioToggleUI();
+            if (audioEnabled) { unlockAudioFromGesture(); playClickChime(659.25); }
+            else { stopAmbient(); stopTreeHoverAudio(); }
+          });
+        }
+
+        document.querySelectorAll('.sound-trigger').forEach((el) => {
+          el.addEventListener('click', () => playClickChime());
+        });
+      } catch (e) {}
+
+      /* 9. Module F: 12 Harmonic Relief Bubbles */
+      try {
+        const bubbleGrid = document.getElementById('reliefBubbleGrid');
+        const resetBubblesBtn = document.getElementById('resetBubblesBtn');
+
+        if (bubbleGrid) {
+          for (let i = 0; i < 12; i++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'relief-bubble';
+            btn.setAttribute('data-cue', `Note ${i + 1}`);
+            btn.setAttribute('aria-label', `${i + 1}번 힐링 버블`);
+            btn.addEventListener('click', () => {
+              unlockAudioFromGesture();
+              triggerHaptic(14);
+              playClickChime(HARMONIC_NOTES[i]);
+              btn.classList.add('is-popped');
+              setTimeout(() => btn.classList.remove('is-popped'), 3200);
+            });
+            bubbleGrid.appendChild(btn);
+          }
+        }
+
+        if (resetBubblesBtn) {
+          resetBubblesBtn.addEventListener('click', () => {
+            document.querySelectorAll('.relief-bubble').forEach((b) => b.classList.remove('is-popped'));
+            playClickChime(783.99);
+          });
+        }
+      } catch (e) {}
+
+      /* 10. Module G: Contact & Sponsorship Form */
+      try {
+        const copyMailBtn = document.getElementById('copyMailBtn');
+        if (copyMailBtn) {
+          copyMailBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = OFFICIAL_EMAIL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand('copy');
+              showToast('nailgotoeatbread@gmail.com 주소가 복사되었습니다.');
+            } catch (err) {
+              showToast('이메일: nailgotoeatbread@gmail.com');
+            }
+            document.body.removeChild(tempInput);
+          });
+        }
+
+        function buildMailPayload() {
+          const category = document.getElementById('contactCategory')?.value || '협찬 및 협업 문의';
+          const sender = document.getElementById('senderName')?.value.trim() || '문의자';
+          const message = document.getElementById('contactMessage')?.value.trim() || '';
+          return {
+            subject: `[네일은 맛있는 빵 먹으러 가자] ${category} - ${sender}`,
+            body: `보내는 분: ${sender}\n문의 구분: ${category}\n\n문의 내용:\n${message}`
+          };
+        }
+
+        const singleContactForm = document.getElementById('singleContactForm');
+        if (singleContactForm) {
+          singleContactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const { subject, body } = buildMailPayload();
+            window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showToast('메일 앱을 열어 발송을 준비합니다.');
+          });
+        }
+
+        const gmailDirectBtn = document.getElementById('gmailDirectBtn');
+        if (gmailDirectBtn) {
+          gmailDirectBtn.addEventListener('click', () => {
+            const { subject, body } = buildMailPayload();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OFFICIAL_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('Gmail 웹 작성 창을 열었습니다.');
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
